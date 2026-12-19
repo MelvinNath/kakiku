@@ -2,7 +2,7 @@
 
 A simple web-based crossword game that can be customized where the user can create their own questions and answers and upload it into the game. A sandbox crossword game. Made for institution marketing and open school events.
 
-**More Details**
+**More Details** <br>
 This game was originally created for marketing for accounting students, but then evolved into a customizable crossword web based game where users can create their own questions. Turning it into a sandbox cross-word game rather than a sole topic crossword game.
 
 This game has 2 game modes:
