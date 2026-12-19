@@ -1,0 +1,286 @@
+/* 4. Notifikasi Hint */
+.hint-counter {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background-color: #ff3b30;
+    color: white;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    border: 2px solid white;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    z-index: 10;
+}
+
+
+.hint-btn.cooldown .hint-counter {
+    background-color: #82140e; /* Warna kuning-oranye yang sama dengan tombol */
+    border-color: #f0f0f0;   /* Warna border lebih gelap agar kontras */
+    animation: hint-cooldown-pulse 1.5s infinite;
+}
+
+
+
+/* Hint search box matching grid size */
+.hint-search-indicator {
+  position: absolute;
+  background-color: rgba(255, 59, 48, 0.5);
+  border: 2px solid #ff3b30;
+  border-radius: 3px;
+  z-index: 10;
+  transition: all 0.3s ease-in-out; /* Slower transition for requirement #1 */
+  box-shadow: 0 0 10px #ff3b30;
+  pointer-events: none;
+  width: 100%; /* Size will be controlled by JS to match grid size */
+  height: 100%;
+}
+
+/* Hint search box fullscreen adjustment */
+.hint-search-indicator.fullscreen {
+  transform: scale(1.2);
+}
+/* Final indicator with slow effect */
+.hint-search-indicator.final {
+  transition: all 0.8s ease-in-out; /* Slower transition for last box */
+  box-shadow: 0 0 20px #ff3b30;
+}
+
+
+/* Hint Popup Animation */
+.hint-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  width: 120px;
+  height: 120px;
+  background-color: rgba(255, 204, 0, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  display: none;
+}
+
+.hint-popup i {
+  font-size: 50px;
+  color: white;
+  text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.next-btn {
+  background-color: #28a745;
+  color: white;
+}
+.next-btn:hover {
+  background-color: #218838;
+  transform: translateY(-2px);
+}
+
+
+
+
+
+
+.hint-popup-animate {
+  animation: hintPopup 2.5s ease-out forwards;
+}
+
+@keyframes hintPopup {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+  30% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 1;
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  85% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Hint Revealed Cell */
+.hint-revealed {
+  background-color: #89fe83 !important;
+  border: 1px solid #b3fd8eca !important;
+  animation: revealPulse 1s ease-in-out;
+}
+
+@keyframes revealPulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgb(255, 255, 255);
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(105, 248, 69, 0.7);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgb(255, 255, 255);
+  }
+}
+
+/* Hint Icon inside Cell */
+.hint-icon {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  font-size: 8px;
+  color: #ff3b30;
+  pointer-events: none;
+}
+
+/* Modified Disabled Hint Button - still clickable */
+.hint-btn.disabled {
+  background-color: #cccccc !important;
+  color: #777777 !important;
+  cursor: pointer !important; /* Still clickable */
+  opacity: 0.7;
+}
+
+
+/* [BARU] Style untuk tombol hint saat cooldown */
+.hint-btn.cooldown {
+  background-color: #82140e !important; /* Warna kuning-oranye yang berbeda */
+  animation: hint-cooldown-pulse 1.5s infinite;
+}
+
+
+
+@keyframes hint-cooldown-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(240, 77, 48, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(242, 192, 69, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(242, 192, 69, 0);
+  }
+}
+
+/* Hint Limit Menu */
+.hint-limit-menu {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.hint-limit-option {
+  transition: all 0.2s ease;
+}
+
+.hint-limit-option:hover {
+  background-color: #f0f0f0;
+}
+
+/* Message Animation */
+.hint-type-message, .no-hint-message {
+  animation: fadeInOut 3.5s ease-in-out forwards;
+}
+
+/* 1. Kontainer Utama Pesan (Kotak Merah Transparan) */
+.no-hint-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2100;
+    
+    width: 90%;
+    max-width: 320px;
+    padding: 25px;
+    
+    background-color: rgba(215, 53, 49, 0.9); /* Warna merah dari tombol */
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    
+    color: white;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    
+    opacity: 0;
+    animation: fadeInMessage 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards, 
+               fadeOutMessage 0.4s cubic-bezier(0.6, -0.28, 0.735, 0.045) forwards 3.1s;
+}
+
+.hint-spinner-popup {
+    position: fixed; 
+    top: 150px; 
+    right: 450px; 
+    opacity: 0; 
+    transform: scale(0.7); 
+    /* Padding diubah untuk memberi lebih banyak ruang */
+    padding: 20px 25px; 
+    background: linear-gradient(145deg, #232526, #414345); 
+    color: white; 
+    border-radius: 15px; 
+    z-index: 2000; 
+    border: 2px solid #7fcec7; 
+    box-shadow: 0 0 25px rgba(127, 206, 199, 0.5); 
+    display: none; 
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    font-family: 'Courier New', Courier, monospace; 
+    /* Atur lebar agar lebih konsisten */
+    min-width: 250px;
+    max-width: 300px;
+}
+
+.hint-spinner-popup.visible {
+    display: block; 
+    opacity: 0.95; /* Dibuat sedikit lebih solid */
+    transform: scale(1); /* Tampilkan dengan ukuran normal */
+}
+
+.hint-spinner-content {
+    text-align: center; 
+}
+
+.hint-spinner-text {
+    /* Hapus tinggi dan lebar yang tetap */
+    height: auto;
+    width: auto;
+    /* Hapus style font yang akan kita atur di h4 dan p */
+    color: #00ffea; 
+    text-shadow: 0 0 10px #00ffea; 
+}
+
+/* GAYA BARU untuk Header (Contoh: 7 ACROSS) */
+.hint-spinner-text h4 {
+    margin: 0 0 8px 0;
+    font-size: 1.1rem;
+    color: #ffffff; /* Ubah warna jadi putih agar kontras */
+    text-shadow: none;
+    font-weight: bold;
+}
+
+/* GAYA BARU untuk Paragraf (Contoh: One letter revealed: "L") */
+.hint-spinner-text p {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: normal; /* Dibuat normal agar tidak setebal header */
+}
+

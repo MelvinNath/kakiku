@@ -1,0 +1,30 @@
+
+
+/* 3. Tombol di Mode Normal */
+.control-button {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 18px;
+    margin: 0 auto;
+    border: none;
+    outline: none;
+    color: white;
+}
+.control-button:hover {
+    transform: scale(1.1);
+}
+
+/* Warna tombol di mode normal */
+.control-button.settings-btn { background-color: #ffcc00; color: #333; }
+.control-button.fullscreen-btn { background-color: #e74c3c; }
+.control-button.hint-btn { background-color: #e74c3c; position: relative; } /* Tambahkan position relative */
+.control-button.play-pause-btn { background-color: #ffcc00; color: #333; }
+.control-button.sound-btn { background-color: #ffcc00; color: #333; }
+.control-button.restart-btn { background-color: #e74c3c; }
+

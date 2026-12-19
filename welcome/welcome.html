@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nickname Input</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #faf9f5;
+            display: flex;
+            flex-direction: column;
+            user-select: none;
+        }
+
+        header {
+            width: 100%;
+            background-color: #ffffff;
+            padding: 8px 20px;
+            border-bottom: 8px solid #4EB9BA;
+            display: flex;
+            align-items: center;
+            min-height: 56px;
+            z-index: 10;
+        }
+
+        .binus-logo {
+            width: 130px;
+            height: auto;
+            display: flex;
+            align-items: center;
+        }
+
+        .game-container {
+            width: 100%;
+            height: calc(100% - 56px);
+            position: relative;
+            overflow: hidden;
+            background-color: #192223;
+        }
+
+        .center-wrapper {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+
+        .input-wrapper {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            max-width: 400px;
+        }
+
+        .input-wrapper h1 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #4EB9BA;
+        }
+
+        .input-wrapper input {
+            padding: 12px;
+            width: 100%;
+            margin-bottom: 20px;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .input-wrapper button {
+            padding: 10px 20px;
+            margin: 0 5px;
+            border: none;
+            border-radius: 8px;
+            background-color: #4EB9BA;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .input-wrapper button:hover {
+            background-color: #3da8a9;
+        }
+
+        /* === Latar Belakang Disederhanakan === */
+        .crossword-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.15;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, 35px);
+            grid-template-rows: repeat(auto-fill, 35px);
+        }
+
+        .crossword-cell {
+            width: 35px;
+            height: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            opacity: 0;
+            animation: cellBlink 5s infinite;
+            /* Animasi blink tunggal */
+        }
+
+        @keyframes cellBlink {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            30% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            60% {
+                opacity: 0.6;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .loading-circle {
+            border: 4px solid #ccc;
+            border-top: 4px solid #4EB9BA;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            margin: 20px auto 0;
+            animation: spin 1.2s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <img src="/fotoE/binus1.png" alt="BINUS University Logo" class="binus-logo">
+    </header>
+
+    <div class="game-container">
+        <div class="crossword-bg" id="crosswordBg"></div>
+
+        <!-- Input screen -->
+        <div class="center-wrapper" id="inputScreen">
+            <div class="input-wrapper">
+                <h1>Enter Nickname</h1>
+                <input type="text" id="nicknameInput" placeholder="Example : kakiku" />
+                <div>
+                    <button onclick="playClickSound(); cancelWelcome();">Back to Home</button>
+                    <button onclick="playClickSound(); saveNickname();">Save</button>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Welcome screen -->
+        <div class="center-wrapper hidden" id="welcomeScreen">
+            <div class="input-wrapper">
+                <h1>Welcome, <span id="nicknamePlaceholder">User</span>!</h1>
+                <div class="loading-circle"></div>
+                <div style="margin-top: 20px;">
+                    <button onclick="playClickSound(); resetNickname();">Reset</button>
+                </div>
+            </div>
+        </div>
+
+
+
+        <script>
+            let redirectTimeout;
+
+            // === Fungsi Generator Latar yang Disederhanakan ===
+            function generateSimpleBackground() {
+                const crosswordBg = document.getElementById('crosswordBg');
+                if (!crosswordBg) return;
+                crosswordBg.innerHTML = ''; // Kosongkan dulu
+                const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+                const cellSize = 35;
+                const columns = Math.ceil(window.innerWidth / cellSize);
+                const rows = Math.ceil((window.innerHeight - 56) / cellSize);
+
+                for (let i = 0; i < columns * rows; i++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'crossword-cell';
+                    cell.textContent = chars[Math.floor(Math.random() * chars.length)];
+                    // Tambahkan delay acak untuk efek visual yang lebih dinamis
+                    cell.style.animationDelay = `${Math.random() * 5}s`;
+                    crosswordBg.appendChild(cell);
+                }
+            }
+
+
+            // === Fungsi untuk memutar suara klik ===
+            function playClickSound() {
+                // Periksa apakah path audio sudah benar, sepertinya ada .mp3 ganda
+                const clickSound = new Audio('/audio/click-sound.mp3.mp3'); // Saya perbaiki pathnya
+                clickSound.currentTime = 0; // Memastikan suara diputar dari awal setiap kali diklik
+                clickSound.play();
+            }
+
+            function saveNickname() {
+                const nickname = document.getElementById('nicknameInput').value.trim();
+                if (!nickname) {
+                    alert("Please enter a valid nickname.");
+                    return;
+                }
+
+                localStorage.setItem('nickname', nickname);
+                sessionStorage.setItem('nicknameForProfilePage', nickname);
+
+                document.getElementById('nicknamePlaceholder').textContent = nickname;
+                document.getElementById('inputScreen').classList.add('hidden');
+                document.getElementById('welcomeScreen').classList.remove('hidden');
+
+                redirectTimeout = setTimeout(() => {
+                    window.location.href = 'profileCreate.html';
+                }, 4000);
+            }
+
+            function resetNickname() {
+                localStorage.removeItem('nickname');
+                clearTimeout(redirectTimeout);
+                document.getElementById('nicknameInput').value = '';
+                document.getElementById('welcomeScreen').classList.add('hidden');
+                document.getElementById('inputScreen').classList.remove('hidden');
+            }
+
+            function cancelWelcome() {
+                const userConfirmed = window.confirm("Are you sure you want to return to Home?");
+                if (userConfirmed) {
+                    window.location.href = '/home/home.html';
+                }
+                // Jika user menekan "Cancel", tidak ada tindakan yang dilakukan.
+            }
+
+            window.addEventListener('DOMContentLoaded', () => {
+                document.getElementById('inputScreen').classList.remove('hidden');
+                document.getElementById('welcomeScreen').classList.add('hidden');
+
+                // Tunda pembuatan background agar tidak lag saat input
+                setTimeout(generateSimpleBackground, 0);
+            });
+
+            // Mencegah zoom dengan Ctrl + scroll/keys
+            document.addEventListener('wheel', (e) => {
+                if (e.ctrlKey) e.preventDefault();
+            }, { passive: false });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.ctrlKey && (e.key === '+' || e.key === '-' || e.key === '0')) {
+                    e.preventDefault();
+                }
+            });
+        </script>
+</body>
+</html>

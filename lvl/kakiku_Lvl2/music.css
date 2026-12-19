@@ -1,0 +1,247 @@
+
+/* Ukuran & Tampilan Popup Utama */
+.music-settings-popup {
+    max-width: 420px;
+    width: 90%;
+    background: #f0f4f8; /* Latar belakang abu-abu cerah yang bersih */
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+/* Header Popup dengan Gradien Hijau */
+.music-settings-popup .level-complete-header {
+    background: linear-gradient(135deg, #7fcec7, #05413b);
+}
+
+/* Warna Teks Header menjadi Putih */
+.music-settings-popup .level-complete-header h2 {
+    color: #ffffff;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+.music-settings-popup .level-complete-body {
+    padding: 20px;
+    min-height: 280px;
+}
+
+.music-settings-popup .hidden {
+    display: none !important;
+}
+
+/* Tampilan Menu Utama (Library & Upload) */
+.music-menu-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px 0;
+}
+
+.music-menu-btn {
+    padding: 18px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: 2px solid #05413b; /* Warna Hijau Tua */
+    background-color: #fff;
+    color: #05413b; /* Warna Hijau Tua */
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.music-menu-btn:hover {
+    background-color: #05413b; /* Warna Hijau Tua */
+    color: #fff;
+    transform: scale(1.03);
+}
+
+/* Tampilan Judul di dalam View */
+.music-view-label {
+    font-size: 0.9rem;
+    color: #667;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* Tampilan Daftar Lagu di Pustaka */
+.song-list {
+    max-height: 150px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+.song-item {
+    padding: 12px;
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+.song-item:hover {
+    background-color: #fff;
+}
+.song-item.selected {
+    background-color: #7fcec7; /* Warna Hijau Terang */
+    color: white;
+    font-weight: bold;
+    border-color: #05413b; /* Warna Hijau Tua */
+}
+
+/* Desain Area Upload yang Diperkecil & Ringkas */
+#upload-drop-zone {
+    border: 2px dashed #c0c8d1;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    background-color: #e9edf1;
+    color: #556;
+    margin: 20px;
+}
+#upload-drop-zone:hover {
+    background-color: #dfe6ed;
+}
+#upload-drop-zone p {
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin: 0 0 10px 0;
+}
+#upload-drop-zone span {
+    display: block;
+    margin: 8px 0;
+    font-size: 0.8rem;
+    font-style: italic;
+}
+.file-upload-btn {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    margin-top: 5px;
+    background: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+}
+.file-upload-btn i {
+    font-size: 1em;
+}
+.file-info {
+    font-size: 0.8rem;
+    color: #777;
+    margin-top: 10px;
+}
+
+/* Kontrol Universal (Now Playing, Volume, Mute) */
+.universal-controls {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #d8dde2;
+}
+.now-playing-info {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #333;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+#current-file-name {
+    font-weight: bold;
+    font-style: normal;
+}
+
+/* Kontrol Volume & Animasi */
+.volume-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    color: #05413b;
+}
+.volume-slider-wrapper {
+    flex: 1;
+    position: relative;
+    height: 20px;
+}
+.volume-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    background: #cce8e7;
+    outline: none;
+    border-radius: 4px;
+}
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: #05413b;
+    cursor: pointer;
+    border-radius: 50%;
+}
+.volume-note {
+    position: absolute;
+    bottom: 15px;
+    font-size: 22px;
+    pointer-events: none;
+    animation: volume-note-float 1.2s ease-out forwards;
+}
+@keyframes volume-note-float {
+    from { opacity: 1; transform: translateY(0) scale(1); }
+    to { opacity: 0; transform: translateY(-50px) scale(0.5); }
+}
+
+/* Tombol Mute Berbentuk Saklar (Switch) */
+.mute-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    color: #333;
+    font-weight: bold;
+}
+.toggle-label {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+}
+.toggle-checkbox {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 26px;
+}
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+.toggle-checkbox:checked + .toggle-slider {
+    background-color: #05413b; /* Warna hijau saat aktif */
+}
+.toggle-checkbox:checked + .toggle-slider:before {
+    transform: translateX(24px);
+}
+
+/* ===== AKHIR DARI BLOK CSS MUSIC SETTINGS ===== */

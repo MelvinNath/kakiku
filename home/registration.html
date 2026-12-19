@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>School Registration</title>
+    <style>
+        /* === Styles from welcome.html and school_registration.html === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #faf9f5;
+            display: flex;
+            flex-direction: column;
+            user-select: none;
+        }
+
+        header {
+            width: 100%;
+            background-color: #ffffff;
+            padding: 8px 20px;
+            border-bottom: 8px solid #4EB9BA;
+            display: flex;
+            align-items: center;
+            min-height: 56px;
+            z-index: 10;
+        }
+
+        .binus-logo {
+            width: 130px;
+            height: auto;
+            display: flex;
+            align-items: center;
+        }
+
+        .game-container {
+            width: 100%;
+            height: calc(100% - 56px);
+            position: relative;
+            overflow: hidden;
+            background-color: #192223;
+        }
+
+        .center-wrapper {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+
+        .input-wrapper {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            max-width: 500px;
+            /* Made it wider */
+            max-height: 90vh;
+            overflow-y: auto;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideIn 0.8s ease-out forwards;
+        }
+
+        .input-wrapper h1 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #4EB9BA;
+        }
+
+        /* New layout classes */
+        .input-group {
+            text-align: left;
+            margin-bottom: 20px;
+            /* Added more space */
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+
+        .input-field-container {
+            position: relative;
+        }
+
+        .input-wrapper input,
+        .input-wrapper select {
+            padding: 12px;
+            width: 100%;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .phone-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .phone-group select {
+            width: 150px;
+            flex-shrink: 0;
+        }
+
+        .phone-group input {
+            flex-grow: 1;
+            margin-bottom: 0;
+        }
+
+        .input-wrapper button {
+            padding: 10px 20px;
+            margin: 0 5px;
+            border: none;
+            border-radius: 8px;
+            background-color: #4EB9BA;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .input-wrapper button:disabled {
+            background-color: #b0b0b0;
+            cursor: not-allowed;
+        }
+
+        .input-wrapper button:hover:not(:disabled) {
+            background-color: #3da8a9;
+        }
+
+        .crossword-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.15;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, 35px);
+            grid-template-rows: repeat(auto-fill, 35px);
+        }
+
+        .crossword-cell {
+            width: 35px;
+            height: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            opacity: 0;
+            animation: cellBlink 5s infinite;
+        }
+
+        @keyframes cellBlink {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            30% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            60% {
+                opacity: 0.6;
+            }
+        }
+
+        /* Validasi input & notification */
+        .input-wrapper input:focus {
+            border-color: #4EB9BA;
+            outline: none;
+        }
+
+        .input-wrapper input.invalid {
+            border-color: red !important;
+        }
+
+        .validation-message {
+            color: red;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .validation-message.show {
+            display: block;
+        }
+
+        .add-phone-btn {
+            background-color: #4CAF50;
+            /* Green */
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 24px;
+            line-height: 1;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .remove-phone-btn {
+            background-color: #f44336;
+            /* Red */
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            font-size: 20px;
+            line-height: 1;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        #phone2-group {
+            display: none;
+            flex-direction: column;
+        }
+
+        .success-notification {
+            display: none;
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <img src="/fotoE/binus1.png" alt="BINUS University Logo" class="binus-logo">
+    </header>
+
+    <div class="game-container">
+        <div class="crossword-bg" id="crosswordBg"></div>
+
+        <div class="center-wrapper">
+            <div class="input-wrapper">
+                <h1>Student's Personal Data</h1>
+                <form id="schoolForm">
+                    <div class="input-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="E.g., David Johnson" required />
+                        <div id="nameValidation" class="validation-message"></div>
+                    </div>
+                    <div class="input-group">
+                        <label for="school">School Name</label>
+                        <input type="text" id="school" placeholder="E.g., Binus High School" required />
+                        <div id="schoolValidation" class="validation-message"></div>
+                    </div>
+                    <div class="input-group">
+                        <label>Phone Number 1</label>
+                        <div class="phone-group">
+                            <select id="countryCode1">
+                                <option value="+62">+62 (Indonesia)</option>
+                                <option value="+1">+1 (USA/Canada)</option>
+                                <option value="+44">+44 (UK)</option>
+                            </select>
+                            <input type="tel" id="phone1" placeholder="E.g., 8123456789" required />
+                        </div>
+                        <div id="phone1Validation" class="validation-message"></div>
+                    </div>
+                    <div id="phone2-group" class="input-group">
+                        <label>Phone Number 2 (Optional)</label>
+                        <div class="phone-group">
+                            <select id="countryCode2">
+                                <option value="+62">+62 (Indonesia)</option>
+                                <option value="+1">+1 (USA/Canada)</option>
+                                <option value="+44">+44 (UK)</option>
+                            </select>
+                            <input type="tel" id="phone2" placeholder="E.g., 8987654321" />
+                            <button type="button" class="remove-phone-btn" onclick="removePhone2()">-</button>
+                        </div>
+                        <div id="phone2Validation" class="validation-message"></div>
+                    </div>
+                    <button type="button" id="addPhoneBtn" class="add-phone-btn" onclick="addPhone2()">+</button>
+                    <div class="input-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="E.g., myname@gmail.com" required />
+                        <div id="emailValidation" class="validation-message"></div>
+                    </div>
+
+                    <button type="submit" id="submitBtn" disabled>Submit</button>
+                </form>
+                <div id="successNotification" class="success-notification">Data successfully saved!</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('schoolForm');
+        const nameInput = document.getElementById('name');
+        const schoolInput = document.getElementById('school');
+        const phone1Input = document.getElementById('phone1');
+        const phone2Group = document.getElementById('phone2-group');
+        const phone2Input = document.getElementById('phone2');
+        const emailInput = document.getElementById('email');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // Validation message elements
+        const nameValidationMsg = document.getElementById('nameValidation');
+        const schoolValidationMsg = document.getElementById('schoolValidation');
+        const phone1ValidationMsg = document.getElementById('phone1Validation');
+        const emailValidationMsg = document.getElementById('emailValidation');
+
+        // === Background Generator Function from welcome.html ===
+        function generateSimpleBackground() {
+            const crosswordBg = document.getElementById('crosswordBg');
+            if (!crosswordBg) return;
+            crosswordBg.innerHTML = '';
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            const cellSize = 35;
+            const columns = Math.ceil(window.innerWidth / cellSize);
+            const rows = Math.ceil((window.innerHeight - 56) / cellSize);
+
+            for (let i = 0; i < columns * rows; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'crossword-cell';
+                cell.textContent = chars[Math.floor(Math.random() * chars.length)];
+                cell.style.animationDelay = `${Math.random() * 5}s`;
+                crosswordBg.appendChild(cell);
+            }
+        }
+
+        // === Click Sound Function ===
+        function playClickSound() {
+            const clickSound = new Audio('/audio/click-sound.mp3.mp3');
+            clickSound.currentTime = 0;
+            clickSound.play();
+        }
+
+        // Add/Remove Phone 2
+        function addPhone2() {
+            phone2Group.style.display = 'flex';
+            document.getElementById('addPhoneBtn').style.display = 'none';
+        }
+        function removePhone2() {
+            phone2Group.style.display = 'none';
+            document.getElementById('addPhoneBtn').style.display = 'flex';
+            phone2Input.value = '';
+        }
+
+        // === Real-time Validation ===
+        const validate = () => {
+            let isValid = true;
+
+            // Name Validation: only letters and spaces
+            const nameRegex = /^[A-Za-z\s]+$/;
+            if (!nameRegex.test(nameInput.value.trim()) || nameInput.value.trim() === '') {
+                nameInput.classList.add('invalid');
+                nameValidationMsg.textContent = "Name cannot contain numbers or special characters.";
+                nameValidationMsg.classList.add('show');
+                isValid = false;
+            } else {
+                nameInput.classList.remove('invalid');
+                nameValidationMsg.classList.remove('show');
+            }
+
+            // School Validation: cannot be empty
+            if (schoolInput.value.trim() === '') {
+                schoolInput.classList.add('invalid');
+                schoolValidationMsg.textContent = "School name is required.";
+                schoolValidationMsg.classList.add('show');
+                isValid = false;
+            } else {
+                schoolInput.classList.remove('invalid');
+                schoolValidationMsg.classList.remove('show');
+            }
+
+            // Phone 1 Validation: numbers only
+            const phoneRegex = /^\d+$/;
+            if (!phoneRegex.test(phone1Input.value.trim()) || phone1Input.value.trim() === '') {
+                phone1Input.classList.add('invalid');
+                phone1ValidationMsg.textContent = "Phone number must contain only digits.";
+                phone1ValidationMsg.classList.add('show');
+                isValid = false;
+            } else {
+                phone1Input.classList.remove('invalid');
+                phone1ValidationMsg.classList.remove('show');
+            }
+
+            // Email Validation: must end with "@gmail.com"
+            const emailRegex = /@gmail\.com$/;
+            if (!emailRegex.test(emailInput.value.trim())) {
+                emailInput.classList.add('invalid');
+                emailValidationMsg.textContent = "Please enter a valid @gmail.com email address.";
+                emailValidationMsg.classList.add('show');
+                isValid = false;
+            } else {
+                emailInput.classList.remove('invalid');
+                emailValidationMsg.classList.remove('show');
+            }
+
+            submitBtn.disabled = !isValid;
+            submitBtn.style.backgroundColor = isValid ? '#4EB9BA' : '#b0b0b0';
+        };
+
+        // Event listeners for real-time validation
+        nameInput.addEventListener('input', validate);
+        schoolInput.addEventListener('input', validate);
+        phone1Input.addEventListener('input', validate);
+        emailInput.addEventListener('input', validate);
+
+        // Submit form
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            playClickSound();
+
+            if (!submitBtn.disabled) {
+                const formData = {
+                    name: nameInput.value.trim(),
+                    school: schoolInput.value.trim(),
+                    phone1: document.getElementById('countryCode1').value + phone1Input.value.trim(),
+                    phone2: phone2Input.value.trim() ? document.getElementById('countryCode2').value + phone2Input.value.trim() : null,
+                    email: emailInput.value.trim()
+                };
+
+                try {
+                    // Send data to server
+                    const response = await fetch('/api/register', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(formData)
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok) {
+                        console.log('Registration successful:', result);
+                        showSuccessAndRedirect();
+                    } else {
+                        console.error('Registration failed:', result.message);
+                        alert('Registration failed: ' + result.message);
+                    }
+                } catch (error) {
+                    console.error('Error sending registration data:', error);
+                    alert('Error sending registration data. Please try again.');
+                }
+            }
+        });
+
+        function showSuccessAndRedirect() {
+            const notification = document.getElementById('successNotification');
+            notification.style.display = 'block';
+
+            setTimeout(() => {
+                window.location.href = '/welcome/welcome.html';
+            }, 2000); // Redirect after 2 seconds
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(generateSimpleBackground, 0);
+            validate(); // Initial validation check to set button state
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Puzzle Generator Tutorial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #e2e8f0;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .tutorial-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .tutorial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+            border-color: #475569;
+        }
+
+        .tutorial-header {
+            background: linear-gradient(135deg, #1e40af 0%, #3730a3 100%);
+            color: white;
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .tutorial-header:hover {
+            background: linear-gradient(135deg, #3730a3 0%, #581c87 100%);
+        }
+
+        .tutorial-header h3 {
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon {
+            width: 24px;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .arrow {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .tutorial-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            background: #0f172a;
+            border-top: 1px solid #334155;
+        }
+
+        .tutorial-content.active {
+            max-height: 1000px;
+            padding: 25px;
+        }
+
+        .tutorial-content h4 {
+            color: #60a5fa;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .tutorial-content p {
+            margin-bottom: 15px;
+            color: #cbd5e1;
+        }
+
+        .tutorial-content ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .tutorial-content li {
+            margin-bottom: 8px;
+            color: #a1a1aa;
+        }
+
+        .code-block {
+            background: #020617;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            border: 1px solid #334155;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #1e293b 0%, #334155 100%);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #60a5fa;
+            margin: 15px 0;
+            border: 1px solid #475569;
+        }
+
+        .step-number {
+            background: #1e40af;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .warning {
+            background: #451a03;
+            border: 1px solid #92400e;
+            color: #fbbf24;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 10px 0;
+        }
+
+        .success {
+            background: #064e3b;
+            border: 1px solid #059669;
+            color: #34d399;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .tutorial-header {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧩 Admin Puzzle Generator Tutorial</h1>
+            <p>Complete guide to creating and managing crossword puzzles</p>
+        </div>
+
+        <div class="tutorial-card">
+            <div class="tutorial-header" onclick="toggleSection('overview')">
+                <h3>
+                    <div class="icon">📋</div> Overview & Getting Started
+                </h3>
+                <span class="arrow" id="arrow-overview">▼</span>
+            </div>
+            <div class="tutorial-content" id="content-overview">
+                <h4>What is the Admin Puzzle Generator?</h4>
+                <p>The Admin Puzzle Generator is a powerful tool that allows you to create crossword puzzles from CSV
+                    data. It automatically generates interactive puzzles that can be embedded into web pages or used as
+                    standalone games.</p>
+
+                <div class="highlight">
+                    <strong>Key Features:</strong>
+                    <ul>
+                        <li>Upload CSV files with questions and answers</li>
+                        <li>Automatic crossword grid generation</li>
+                        <li>Multiple difficulty levels (Crossword Level 1, 2, etc.)</li>
+                        <li>Save puzzles to local storage</li>
+                        <li>Visual puzzle representation</li>
+                    </ul>
+                </div>
+
+                <h4>Before You Start</h4>
+                <p>Make sure you have:</p>
+                <ul>
+                    <li>A CSV file with your questions and answers</li>
+                    <li>Basic understanding of crossword puzzle structure</li>
+                    <li>Web browser with JavaScript enabled</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="tutorial-card">
+            <div class="tutorial-header" onclick="toggleSection('targeting')">
+                <h3>
+                    <div class="icon">🎯</div> Targeting Page Puzzle
+                </h3>
+                <span class="arrow" id="arrow-targeting">▼</span>
+            </div>
+            <div class="tutorial-content" id="content-targeting">
+                <h4>How to Select Your Target Puzzle</h4>
+                <p>The targeting section allows you to choose which type of puzzle you want to create. This determines
+                    the complexity and style of your generated crossword.</p>
+
+                <div class="highlight">
+                    <strong>Available Options:</strong>
+                    <ul>
+                        <li><strong>Crossword Level 1:</strong> Basic crosswords with simple grid layouts</li>
+                        <li><strong>Crossword Level 2:</strong> Intermediate puzzles with more complex patterns</li>
+                        <li><strong>Advanced Levels:</strong> More challenging layouts and word placements</li>
+                    </ul>
+                </div>
+
+                <h4>Steps to Target Your Puzzle:</h4>
+                <ul>
+                    <li>Click on the dropdown menu under "Targeting Page Puzzle"</li>
+                    <li>Select your desired crossword level</li>
+                    <li>The system will display "Currently targeting: [Your Selection]"</li>
+                    <li>This selection affects how your CSV data will be processed</li>
+                </ul>
+
+                <div class="warning">
+                    <strong>Note:</strong> Different levels may have different requirements for the number of questions
+                    and complexity of answers.
+                </div>
+            </div>
+        </div>
+
+        <div class="tutorial-card">
+            <div class="tutorial-header" onclick="toggleSection('template')">
+                <h3>
+                    <div class="icon">📥</div> Download CSV Template
+                </h3>
+                <span class="arrow" id="arrow-template">▼</span>
+            </div>
+            <div class="tutorial-content" id="content-template">
+                <h4>Get Your CSV Template</h4>
+                <p>Download our pre-formatted CSV template to ensure your puzzle data is structured correctly. This
+                    template includes sample questions and the proper formatting required by the system.</p>
+
+                <div class="highlight">
+                    <strong>Template Includes:</strong>
+                    <ul>
+                        <li>Correct header format (question, answer)</li>
+                        <li>15 sample crossword clues and answers</li>
+                        <li>Proper formatting examples</li>
+                        <li>Mixed difficulty levels</li>
+                        <li>Varied answer lengths for optimal grid generation</li>
+                    </ul>
+                </div>
+
+                <div style="text-align: center; margin: 20px 0;">
+                    <button id="downloadTemplate"
+                        style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; border: none; padding: 15px 30px; border-radius: 8px; font-size: 1.1rem; cursor: pointer; box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3); transition: transform 0.2s ease;">
+                        📥 Download CSV Template
+                    </button>
+                </div>
+
+                <h4>How to Use the Template:</h4>
+                <ul>
+                    <li>Download the template file by clicking the button above</li>
+                    <li>Open it in Excel, Google Sheets, or any spreadsheet program</li>
+                    <li>Replace the sample data with your own questions and answers</li>
+                    <li>Keep the header row exactly as provided</li>
+                    <li>Save as CSV format when ready to upload</li>
+                </ul>
+
+                <div class="success">
+                    <strong>Quick Start:</strong> You can use the template as-is to test the system, then modify it with
+                    your own content!
+                </div>
+            </div>
+        </div>
+
+        <div class="tutorial-card">
+            <div class="tutorial-header" onclick="toggleSection('csv-upload')">
+                <h3>
+                    <div class="icon">📁</div> Step 1: Upload CSV File
+                </h3>
+                <span class="arrow" id="arrow-csv-upload">▼</span>
+            </div>
+            <div class="tutorial-content" id="content-csv-upload">
+                <h4>CSV File Requirements</h4>
+                <p>Your CSV file must be formatted correctly for the system to generate a proper crossword puzzle.</p>
+
+                <div class="highlight">
+                    <strong>Required Format:</strong>
+                    <ul>
+                        <li>Must have exactly two columns: 'question' and 'answer'</li>
+                        <li>First row should contain headers: question,answer</li>
+                        <li>Maximum 50 words per answer</li>
+                        <li>Use single words or short phrases for answers</li>
+                    </ul>
+                </div>
+
+                <h4>Example CSV Structure:</h4>
+                <div class="code-block">
+                    question,answer
+                    "Capital of France","PARIS"
+                    "Largest planet in our solar system","JUPITER"
+                    "Author of Romeo and Juliet","SHAKESPEARE"
+                    "Chemical symbol for gold","AU"
+                    "Opposite of hot","COLD"
+                </div>
+
+                <h4>Best Practices for CSV Creation:</h4>
+                <ul>
+                    <li><strong>Keep answers concise:</strong> Single words work best for crosswords</li>
+                    <li><strong>Vary answer lengths:</strong> Mix short and long words for better grid layout</li>
+                    <li><strong>Clear questions:</strong> Make clues specific and unambiguous</li>
+                    <li><strong>No special characters:</strong> Avoid punctuation in answers</li>
+                    <li><strong>Use capital letters:</strong> Answers should be in uppercase</li>
+                </ul>
+
+                <h4>How to Upload:</h4>
+                <ul>
+                    <li>Click the "Choose File" button</li>
+                    <li>Select your properly formatted CSV file</li>
+                    <li>The system will validate the file format</li>
+                    <li>You'll see the filename appear next to the button</li>
+                </ul>
+
+                <div class="warning">
+                    <strong>Common Issues:</strong> Make sure your CSV uses commas as separators and that
+                    questions/answers don't contain commas unless properly quoted.
+                </div>
+            </div>
+        </div>
+
+        <div class="tutorial-card">
+            <div class="tutorial-header" onclick="toggleSection('generate')">
+                <h3>
+                    <div class="icon">⚡</div> Generate Puzzle
+                </h3>
+                <span class="arrow" id="arrow-generate">▼</span>
+            </div>
+            <div class="tutorial-content" id="content-generate">
+                <h4>Creating Your Crossword Puzzle</h4>
+                <p>Once you've uploaded your CSV file, you can generate the crossword puzzle using the advanced
+                    algorithm.</p>
+
+                <h4>Generation Process:</h4>
+                <ul>
+                    <li><strong>Data Processing:</strong> The system reads your CSV and validates all entries</li>
+                    <li><strong>Grid Calculation:</strong> Algorithm determines optimal word placement</li>
+                    <li><strong>Crossword Layout:</strong> Creates intersecting word patterns</li>
+                    <li><strong>Visual Generation:</strong> Builds the interactive puzzle interface</li>
+                </ul>
+
+                <h4>Steps to Generate:</h4>
+                <ul>
+                    <li>Ensure your CSV file is uploaded and valid</li>
+                    <li>Select your target puzzle level</li>
+                    <li>Click the green "Generate Puzzle" button</li>
+                    <li>Wait for the system to process your data</li>
+                    <li>The generated puzzle will appear in the results section</li>
+                </ul>
+
+                <div class="success">
+                    <strong>Success Indicators:</strong> You'll know generation was successful when you see the visual
+                    crossword grid appear with numbered clues.
+                </div>
+
+                <div class="warning">
+                    <strong>Troubleshooting:</strong> If generation fails, check that your CSV format is correct and
+                    that you have enough valid question-answer pairs.
+                </div>
+            </div>
+        </div>
+
+        <div class="tutorial-card">
+            <div class="tutorial-header" onclick="toggleSection('save')">
+                <h3>
+                    <div class="icon">💾</div> Save Puzzle to LocalStorage
+                </h3>
+                <span class="arrow" id="arrow-save">▼</span>
+            </div>
+            <div class="tutorial-content" id="content-save">
+                <h4>Saving Your Generated Puzzle</h4>
+                <p>The save function allows you to store your generated puzzle locally in your browser for future use or
+                    sharing.</p>
+
+                <h4>What Gets Saved:</h4>
+                <ul>
+                    <li>Complete crossword grid layout</li>
+                    <li>All questions and answers</li>
+                    <li>Puzzle difficulty level</li>
+                    <li>Visual formatting and styling</li>
+                    <li>Interactive features and functionality</li>
+                </ul>
+
+                <h4>How to Save:</h4>
+                <ul>
+                    <li>Generate your puzzle first using the "Generate Puzzle" button</li>
+                    <li>Review the generated puzzle to ensure it meets your requirements</li>
+                    <li>Click the "Save Puzzle to localStorage" button</li>
+                    <li>The system will store the puzzle data in your browser</li>
+                </ul>
+
+                <div class="highlight">
+                    <strong>Benefits of Saving:</strong>
+                    <ul>
+                        <li>Quick access to previously created puzzles</li>
+                        <li>No need to re-upload CSV files</li>
+                        <li>Preserve custom configurations</li>
+                        <li>Share puzzles with others</li>
+                    </ul>
+                </div>
+
+                <div class="warning">
+                    <strong>Important:</strong> LocalStorage is browser-specific. Saved puzzles will only be available
+                    in the same browser and won't sync across devices.
+                </div>
+            </div>
+        </div>
+
+        <div class="tutorial-card">
+            <div class="tutorial-header" onclick="toggleSection('results')">
+                <h3>
+                    <div class="icon">🎨</div> Step 2: Generator Result & Visual Representation
+                </h3>
+                <span class="arrow" id="arrow-results">▼</span>
+            </div>
+            <div class="tutorial-content" id="content-results">
+                <h4>Understanding Your Generated Puzzle</h4>
+                <p>The results section displays your completed crossword puzzle with full visual representation and
+                    interactive features.</p>
+
+                <h4>Visual Components:</h4>
+                <ul>
+                    <li><strong>Grid Layout:</strong> Black and white squares forming the crossword pattern</li>
+                    <li><strong>Numbered Squares:</strong> Starting positions for each word</li>
+                    <li><strong>Clue Lists:</strong> Separate sections for Across and Down clues</li>
+                    <li><strong>Interactive Elements:</strong> Clickable squares for input</li>
+                </ul>
+
+                <h4>How to Use the Generated Puzzle:</h4>
+                <ul>
+                    <li>Click on any numbered square to start entering an answer</li>
+                    <li>Type letters directly into the highlighted squares</li>
+                    <li>Use Tab or arrow keys to navigate between words</li>
+                    <li>Refer to the clue numbers to match questions with grid positions</li>
+                </ul>
+
+                <div class="highlight">
+                    <strong>Quality Check:</strong>
+                    <ul>
+                        <li>Verify all clues are displayed correctly</li>
+                        <li>Check that words intersect properly</li>
+                        <li>Ensure the grid layout is visually appealing</li>
+                        <li>Test interactive functionality</li>
+                    </ul>
+                </div>
+
+                <h4>Sharing and Distribution:</h4>
+                <p>Once satisfied with your puzzle, you can:</p>
+                <ul>
+                    <li>Copy the generated HTML code for embedding</li>
+                    <li>Take screenshots for print distribution</li>
+                    <li>Share the saved puzzle with others</li>
+                    <li>Export for use in other platforms</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="tutorial-card">
+            <div class="tutorial-header" onclick="toggleSection('tips')">
+                <h3>
+                    <div class="icon">💡</div> Pro Tips & Best Practices
+                </h3>
+                <span class="arrow" id="arrow-tips">▼</span>
+            </div>
+            <div class="tutorial-content" id="content-tips">
+                <h4>Creating Better Crossword Puzzles</h4>
+
+                <div class="highlight">
+                    <strong>Content Tips:</strong>
+                    <ul>
+                        <li><strong>Theme Consistency:</strong> Keep questions related to a specific topic or theme</li>
+                        <li><strong>Difficulty Balance:</strong> Mix easy and challenging clues</li>
+                        <li><strong>Word Variety:</strong> Include different word lengths (3-15 letters)</li>
+                        <li><strong>Avoid Obscure Terms:</strong> Use commonly known words and concepts</li>
+                    </ul>
+                </div>
+
+                <h4>Technical Optimization:</h4>
+                <ul>
+                    <li>Test with 15-25 question-answer pairs for best results</li>
+                    <li>Use common letters (A, E, I, O, U, R, S, T) in answers</li>
+                    <li>Avoid words with Q, X, Z unless necessary</li>
+                    <li>Keep file sizes manageable for faster processing</li>
+                </ul>
+
+                <h4>Troubleshooting Common Issues:</h4>
+                <ul>
+                    <li><strong>Generation Fails:</strong> Check CSV format and reduce number of entries</li>
+                    <li><strong>Poor Layout:</strong> Adjust word lengths and add more variety</li>
+                    <li><strong>Missing Intersections:</strong> Ensure answers have common letters</li>
+                    <li><strong>Save Issues:</strong> Clear browser cache and try again</li>
+                </ul>
+
+                <div class="success">
+                    <strong>Pro Tip:</strong> Start with a smaller set of 10-15 questions to test the system, then
+                    gradually increase complexity as you become more familiar with the tool.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSection(sectionId) {
+            const content = document.getElementById(`content-${sectionId}`);
+            const arrow = document.getElementById(`arrow-${sectionId}`);
+
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+                arrow.style.transform = 'rotate(0deg)';
+                arrow.textContent = '▼';
+            } else {
+                // Close all other sections
+                document.querySelectorAll('.tutorial-content').forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.querySelectorAll('.arrow').forEach(arr => {
+                    arr.style.transform = 'rotate(0deg)';
+                    arr.textContent = '▼';
+                });
+
+                // Open clicked section
+                content.classList.add('active');
+                arrow.style.transform = 'rotate(180deg)';
+                arrow.textContent = '▲';
+            }
+        }
+
+        // CSV Template data
+        const csvTemplateData = `question,answer
+"Capital of France","PARIS"
+"Largest planet in our solar system","JUPITER"
+"Author of Romeo and Juliet","SHAKESPEARE"
+"Chemical symbol for gold","AU"
+"Opposite of hot","COLD"
+"Number of sides in a triangle","THREE"
+"Ocean between America and Europe","ATLANTIC"
+"Fastest land animal","CHEETAH"
+"Currency of Japan","YEN"
+"Red planet in our solar system","MARS"
+"Tallest mountain in the world","EVEREST"
+"Language spoken in Brazil","PORTUGUESE"
+"Smallest country in the world","VATICAN"
+"Author of Harry Potter series","ROWLING"
+"Capital of Australia","CANBERRA"`;
+
+        // Download CSV template function
+        document.getElementById('downloadTemplate').addEventListener('click', function () {
+            const blob = new Blob([csvTemplateData], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.style.display = 'none';
+            a.href = url;
+            a.download = 'crossword_puzzle_template.csv';
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+
+            // Visual feedback
+            this.innerHTML = '✅ Downloaded!';
+            this.style.background = 'linear-gradient(135deg, #28a745 0%, #20c997 100%)';
+            setTimeout(() => {
+                this.innerHTML = '📥 Download CSV Template';
+            }, 2000);
+        });
+
+        // Add hover effect to download button
+        document.getElementById('downloadTemplate').addEventListener('mouseenter', function () {
+            this.style.transform = 'translateY(-2px)';
+        });
+
+        document.getElementById('downloadTemplate').addEventListener('mouseleave', function () {
+            this.style.transform = 'translateY(0px)';
+        });
+
+        // Add smooth scrolling when opening sections
+        document.addEventListener('DOMContentLoaded', function () {
+            const headers = document.querySelectorAll('.tutorial-header');
+            headers.forEach(header => {
+                header.addEventListener('click', function () {
+                    setTimeout(() => {
+                        this.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 300);
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,178 @@
+/* Reset & Gaya Dasar */
+ * {
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+ }
+
+ html, body {
+     height: 100%;
+     overflow: hidden; /* Mencegah scrollbar saat animasi */
+     background-color: #141414; /* Latar belakang gelap seperti Netflix */
+     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+ }
+
+ /* === Latar Belakang Crossword dari Admin Page === */
+ .crossword-bg {
+     position: fixed;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     z-index: 1;
+     display: grid;
+     grid-template-columns: repeat(auto-fill, 35px);
+     grid-template-rows: repeat(auto-fill, 35px);
+     opacity: 0.3; /* Opacity dinaikkan sedikit agar glow lebih terlihat */
+     animation: gridShake 1s infinite alternate; /* Animasi "gempa" */
+ }
+
+ @keyframes gridShake {
+     0% { transform: scale(1); }
+     100% { transform: scale(1.02); }
+ }
+
+ .crossword-cell-bg {
+     width: 35px;
+     height: 35px;
+     border: 1px solid rgba(255, 255, 255, 0.1); /* Border lebih tipis */
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     color: white;
+     font-size: 10px;
+     opacity: 0;
+     text-shadow: 0 0 5px rgba(255, 255, 255, 0.3); /* Efek glow pada huruf background */
+     box-shadow: 0 0 3px rgba(255, 255, 255, 0.1); /* Efek glow pada sel */
+     animation: cellBlink 4s infinite;
+ }
+
+ @keyframes cellBlink {
+     0%, 100% { opacity: 0; transform: scale(0.8); }
+     30% { opacity: 0.8; transform: scale(1); } /* Opacity dinaikkan */
+     60% { opacity: 0.4; } /* Opacity diturunkan sedikit */
+ }
+
+ /* === Kontainer & Teks Netflix === */
+ .intro-container {
+  position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* PENYESUAIAN: Pindahkan properti font-size ke container utama */
+    font-size: clamp(4rem, 15vw, 12rem);
+ }
+
+ .netflix-text {
+     font-size: clamp(4rem, 15vw, 12rem); /* Ukuran font responsif */
+     font-weight: bold;
+     color: #4EB9BA;
+     text-transform: uppercase;
+     display: flex; /* Menggunakan flex untuk menata huruf */
+       align-items: center; /* Pastikan semua item sejajar di tengah */
+ }
+
+
+ /* Gaya awal untuk setiap huruf sebelum animasi */
+ .netflix-text span {
+     opacity: 0;
+     transform: scale(0.8) translateY(20px);
+     display: inline-block;
+     /* Animasi akan diterapkan oleh JavaScript */
+ }
+
+ /* === Animasi Teks Netflix === */
+ @keyframes netflix-intro {
+     from {
+         opacity: 0;
+         transform: scale(0.8) translateY(20px);
+     }
+     to {
+         opacity: 1;
+         transform: scale(1) translateY(0);
+     }
+ }
+
+ /* === Efek Glow pada Teks KAKIKU setelah muncul semua === */
+ .netflix-text.glow {
+     text-shadow: 0 0 10px rgb(200, 227, 20); /* Efek glow putih */
+ }
+
+ .hidden {
+    display: none !important;
+}
+
+.permission-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+}
+
+.permission-content {
+    background-color: #222;
+    color: white;
+    padding: 30px 40px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.permission-content p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.permission-buttons button {
+    background-color: #E50914;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin: 0 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.2s;
+}
+
+.permission-buttons button:hover {
+    background-color: #f61a25;
+}
+
+/* Tombol kedua dibuat lebih netral */
+.permission-buttons button:last-child {
+    background-color: #555;
+}
+
+.permission-buttons button:last-child:hover {
+    background-color: #666;
+}
+
+.intro-logo {
+     height: 0.8em;  /* 0.8em kira-kira setara tinggi huruf kapital */
+    width: auto;    /* Lebar akan menyesuaikan secara otomatis */
+    margin-left: 0.2em; /* Jarak dibuat relatif juga */
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.intro-logo.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.intro-logo.glow {
+    /* Menerapkan warna yang sama pada logo agar konsisten */
+    filter: drop-shadow(0 0 10px rgb(200, 227, 20));
+}

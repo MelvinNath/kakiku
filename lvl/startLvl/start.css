@@ -1,0 +1,566 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Tambahkan ini di bagian awal CSS */
+html, body {
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Ubah body dari min-height menjadi height */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #faf9f5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%; /* Ganti min-height: 100vh menjadi height: 100% */
+    position: relative;
+    overflow: hidden; /* Tambahkan ini */
+}
+
+/* Header with Binus Logo */
+header {
+    width: 100%;
+    background-color: #ffffff;
+    padding: 8px 0;
+    border-bottom: 8px solid #4EB9BA;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+}
+
+/* CSS untuk kursor mengetik */
+.cursor {
+    display: inline-block;
+    animation: blink 1s step-end infinite;
+    margin-left: 2px;
+    color: #5fd9db; /* Samakan dengan warna judul */
+}
+
+@keyframes blink {
+    from, to { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.logo {
+  width: 100px;
+  height: auto;
+  display: flex;
+  align-items: center;
+}
+
+.start-screen {
+    background-color: #192223;
+    color: white;
+    padding: 0;
+    text-align: center;
+    position: absolute; /* Ubah dari relative menjadi absolute */
+    top: 0;
+    left: 0;
+    height: 100%; /* Ganti height: calc(100vh - 56px) menjadi 100% */
+    width: 100%;
+    overflow: visible;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.crossword-cell {
+    width: 35px;
+    height: 35px;
+    border: 1px solid #555;
+    opacity: 0;
+    animation: fadeIn 0.5s forwards;
+}
+
+/* Center content */
+.game-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    max-width: 630px;
+    z-index: 2;
+}
+
+/* Play Button */
+.play-btn {
+    background-color: #5fd9db;
+    width: 120px;
+    height: 120px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    cursor: pointer;
+    transition: transform 0.3s;
+    opacity: 0;
+    animation: fadeIn 1.5s forwards 0.5s;
+}
+
+.play-btn:hover {
+    background-color: #e1f626;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    transform: scale(1.05);
+}
+
+/* Active state - when pressed */
+.play-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.start-screen {
+    background-color: #192223;
+    color: white;
+    padding: 0;
+    text-align: center;
+    position: relative;
+    height: calc(100vh - 56px);
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Game Level Info */
+.game-level-info {
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    z-index: 5;
+}
+
+.level-text {
+    margin-right: 3px;
+}
+
+.level-number {
+    margin-right: 15px;
+}
+
+/* Game Title */
+.game-title {
+    font-size: 180px;
+    font-weight: bold;
+    margin: 20px 0 1px -2px;
+    color: #5fd9db;
+    text-shadow: 0 0 10px rgba(95, 217, 219, 0.5);
+    letter-spacing: 5px;
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    animation: fadeIn 1.5s forwards 0.5s;
+    transition: text-shadow 0.5s ease;
+    /* --- TAMBAHKAN INI --- */
+    min-height: 220px; /* Sesuaikan nilainya jika perlu, harus setara tinggi font */
+    display: flex; /* Gunakan flexbox untuk alignment */
+    align-items: center;
+    justify-content: center;
+}
+
+/* Teks Mode Permainan */
+.game-mode {
+    font-size: 50px; /* Setengah dari game-title */
+    font-weight: bold;
+    color: white;
+    min-height: 90px; /* Beri ruang agar layout stabil */
+    margin-top: -20px; /* Tarik sedikit ke atas */
+     position: relative;
+    z-index: 2;
+}
+
+/* Game Title */
+.game-subtitle {
+    font-size: 22px;   
+    letter-spacing: 6px;
+    margin-bottom: 34px;
+    color: #ffffff;
+    font-weight: bold;
+    position: relative;
+    z-index: 2;
+    padding-left: 15px; /* Tambahkan ini untuk menyeimbangkan spacing di awal */
+    padding-right: 15px; /* Tambahkan ini untuk menyeimbangkan spacing di akhir */
+    width: 100%; /* Pastikan lebar 100% */
+    max-width: 630px; /* Sesuaikan dengan max-width game-title jika perlu */
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 0;
+    transition: opacity 1s ease-in-out; 
+}
+
+
+
+
+/* Apply different animation delays to cells */
+.crossword-cell:nth-child(odd) {
+    animation-delay: calc(var(--i) * 0.01s);
+}
+
+.crossword-cell:nth-child(even) {
+    animation-delay: calc(var(--i) * 0.015s);
+}
+
+/* Apply pulse animation to random cells */
+.crossword-cell.active {
+    animation: fadeIn 0.5s forwards, pulse 3s infinite;
+}
+
+/* Center content */
+.game-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    max-width: 630px;
+    z-index: 2;
+}
+
+/* Play Button */
+.play-button-container {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    margin-top: 20px; 
+}
+
+
+.play-button-container:hover .start-text {
+    color: #e1f626;
+    text-shadow: 0 0 10px rgba(204, 243, 48, 0.5);
+}
+
+
+
+.play-icon {
+    width: 70px;
+    height: 70px;
+}
+
+
+.start-text {
+    font-size: 40px;
+    font-weight: bold;
+    margin-top: 10px;
+    color: white;
+    transition: all 0.3s ease;
+    /* Tambahkan fade-in animation */
+    opacity: 0;
+    animation: fadeIn 1.5s forwards 1.5s;
+}
+
+
+
+/* LALU TAMBAHKAN BLOK CSS BARU INI */
+.footer {
+ background-color: transparent;
+ padding: 20px;
+ text-align: center;
+ border-top: none;
+ position: fixed; /* Ubah ke fixed */
+ bottom: 0; /* Posisikan selalu di bawah */
+ width: 100%;
+ z-index: 5;
+}
+
+.copyright {
+ color: rgba(255, 255, 255, 0.5);
+ font-size: 14px;
+}
+
+/* Main Game Container */
+.game-container {
+ position: relative;
+ width: 100%;
+ height: 100vh;
+ overflow: hidden;
+ display: flex; /* Aktifkan Flexbox */
+ flex-direction: column; /* Susun elemen secara vertikal */
+ justify-content: center; /* Pusatkan vertikal */
+ align-items: center; /* Pusatkan horizontal */
+}
+
+.start-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.2);
+    pointer-events: none;
+}
+
+/* Game screen transition */
+.game-screen {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.5s ease-in-out;
+}
+
+.game-screen.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+
+/* Game Controls */
+.game-controls {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 5;
+}
+
+.control-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+}
+
+/* Side Buttons */
+.side-buttons {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.side-btn {
+    background-color: #5fd9db;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px 0 0 5px;
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.side-icon {
+    width: 24px;
+    height: 24px;
+    background-color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 8px;
+}
+
+.side-icon img {
+    width: 12px;
+    height: 12px;
+}
+
+.accounting-lab {
+    display: flex;
+    align-items: center;
+    color: #5fd9db;
+}
+
+.lab-icon {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    background-color: #5fd9db;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 24px;
+    margin-right: 8px;
+}
+
+
+
+/* Animated Crossword Background */
+.crossword-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.15;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 35px);
+    grid-template-rows: repeat(auto-fill, 35px);
+    pointer-events: auto; /* Make sure grid cells can receive pointer events */
+}
+
+.crossword-cell {
+    width: 35px;
+    height: 35px;
+    border: 1px solid #555;
+    opacity: 0;
+    animation: fadeIn 0.5s forwards;
+    transition: all 0.2s ease;
+}
+
+/* Apply different animation delays to cells */
+.crossword-cell:nth-child(odd) {
+    animation-delay: calc(var(--i) * 0.01s);
+}
+
+.crossword-cell:nth-child(even) {
+    animation-delay: calc(var(--i) * 0.015s);
+}
+
+/* Apply pulse animation to random cells */
+.crossword-cell.active {
+    animation: fadeIn 0.5s forwards, pulse 3s infinite;
+}
+
+/* Hover effect */
+.crossword-cell:hover {
+    background-color: rgba(95, 217, 219, 0.4);
+    border-color: #5fd9db;
+    transform: scale(1.05);
+    z-index: 2;
+    box-shadow: 0 0 10px rgba(95, 217, 219, 0.5);
+}
+
+/* Hover effect for nearby cells */
+.crossword-cell.highlight {
+    animation: fadeIn 0.5s forwards, highlight 1s infinite alternate;
+}
+
+
+
+.ripple {
+    position: fixed;
+    border-radius: 50%;
+    background-color: rgba(255, 51, 51, 0.3); /* Changed to red to match button */
+    transform: scale(0);
+    animation: ripple 1s linear;
+    pointer-events: none;
+    z-index: 999;
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(40);
+        opacity: 0;
+    }
+}
+
+/* Ripple animation */
+@keyframes ripple {
+    0% {
+        width: 0;
+        height: 0;
+        opacity: 0.5;
+    }
+    100% {
+        width: 500px;
+        height: 500px;
+        opacity: 0;
+    }
+}
+
+/* Animation for cells */
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+
+@keyframes pulse {
+    0% { background-color: transparent; border-color: #555; }
+    50% { background-color: rgba(95, 217, 219, 0.2); border-color: #5fd9db; }
+    100% { background-color: transparent; border-color: #555; }
+}
+
+@keyframes highlight {
+    0% { background-color: rgba(95, 217, 219, 0.1); border-color: #5fd9db; }
+    100% { background-color: rgba(95, 217, 219, 0.4); border-color: #5fd9db; }
+}
+
+
+/* CSS untuk Overlay Pembuka */
+.audio-unlock-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #192223; /* Sama dengan latar belakang utama */
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Pastikan berada di paling depan */
+    cursor: pointer;
+    transition: opacity 0.5s ease;
+}
+
+.overlay-text {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    opacity: 0;
+    animation: fadeIn 1.5s forwards 0.5s;
+}
+
+/* State saat overlay disembunyikan */
+.audio-unlock-overlay.hidden {
+    opacity: 0;
+    pointer-events: none; /* Agar tidak bisa diklik lagi setelah hilang */
+}
+
+/* Tombol Back Baru (Gaya FAB) */
+.back-btn {
+    position: fixed;
+    bottom: 20px; /* Pindahkan ke bawah */
+    left: 20px;   /* Pindahkan ke kiri */
+    background-color: #ff5e5e; /* Warna merah seperti di contoh */
+    color: white;
+    border: none;
+    border-radius: 50%; /* Buat menjadi lingkaran */
+    width: 45px;
+    height: 45px;
+    font-size: 20px; /* Sesuaikan ukuran ikon */
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 1001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.back-btn:hover {
+    background-color: #e64a4a; /* Warna hover sedikit lebih gelap */
+    transform: scale(1.1);
+}
+
+/* Efek Fade Out untuk Subtitle */
+.game-subtitle.fade-out {
+    animation: fadeOut 1s ease forwards;
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+    }
+}
+
+/* Memastikan link tidak memiliki garis bawah */
+.play-btn-link, .start-text-link {
+    text-decoration: none;
+}

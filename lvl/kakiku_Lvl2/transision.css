@@ -1,0 +1,47 @@
+/* TAMBAHKAN BLOK BARU INI DI AKHIR crosswordLvl1.css */
+
+/* ============================================= */
+/* ===== LAYAR TRANSISI UNTUK FULLSCREEN ===== */
+/* ============================================= */
+
+.transition-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #05413b; /* Warna yang sama dengan latar belakang utama */
+    z-index: 9999; /* Pastikan berada di lapisan paling atas */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none; /* Tidak bisa di-klik */
+    transition: opacity 0.3s ease-in-out;
+}
+
+.transition-overlay.visible {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.transition-spinner {
+    width: 60px;
+    height: 60px;
+    border: 5px solid rgba(255, 255, 255, 0.2);
+    border-top-color: #7ECFCE; /* Warna tema */
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

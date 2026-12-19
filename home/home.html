@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAKIKU - Teka Teki Akutansi | BINUS University</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+
+<body>
+    <div class="crossword-bg" id="crosswordBg"></div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo-container">
+                <img src="../fotoE/binus1.png" alt="BINUS University Logo" class="binus-logo">
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="menu-container">
+                <div class="buttons">
+                    <a href="gameSelection.html"><button class="glass-effect">Start Game</button></a>
+                    <a href="/tutorial/contoh.html"><button class="glass-effect">Tutorials</button></a>
+                    <a href="/allboard/allboard.html"><button class="glass-effect">LeaderBoard</button></a>
+                </div>
+                <div class="logo-wrapper glass-effect">
+                    <img src="../fotoE/Stack.png" alt="Kakiku Logo" class="logo-image">
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p class="copyright">&copy; Accounting Laboratory</p>
+        </footer>
+    </div>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- Bagian 1: Latar Belakang Animasi (Tetap Sama) ---
+        const crosswordBg = document.getElementById('crosswordBg');
+        if (crosswordBg) {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            const cellSize = 35;
+            const columns = Math.ceil(window.innerWidth / cellSize);
+            const rows = Math.ceil(window.innerHeight / cellSize);
+            for (let i = 0; i < columns * rows; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'crossword-cell';
+                cell.textContent = chars[Math.floor(Math.random() * chars.length)];
+                cell.style.animationDelay = `${Math.random() * 5}s`;
+                crosswordBg.appendChild(cell);
+            }
+        }
+
+        // --- Bagian 2: Efek Suara dengan Jeda Navigasi (Perbaikan) ---
+        const navLinks = document.querySelectorAll('.buttons a'); // Targetkan link, bukan button
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (event) => {
+                // 1. Mencegah navigasi instan
+                event.preventDefault(); 
+                
+                // 2. Ambil tujuan dari link
+                const destination = link.href;
+
+                // 3. Putar suara
+                const clickSound = new Audio('/audio/click-sound.mp3.mp3');
+                clickSound.play();
+
+                // 4. Tunggu 800ms, lalu navigasi manual
+                setTimeout(() => {
+                    window.location.href = destination;
+                }, 800); 
+            });
+        });
+    });
+</script>
+</body>
+
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAKIKU - Teka Teki Akutansi | BINUS University</title>
+    <link rel="stylesheet" href="Tts.css">
+</head>
+<body>
+    <div class="crossword-bg" id="crosswordBg"></div>
+
+    <div class="permission-container" id="permission-box">
+        <div class="permission-content">
+            <p>Turn on the sound for the best experience?</p>
+            <div class="permission-buttons">
+                <button id="play-with-sound">Yes</button>
+                <button id="play-without-sound">Continue Silently</button>
+            </div>
+        </div>
+    </div>
+
+   <div class="intro-container hidden" id="intro-container">
+    <h1 class="netflix-text" id="kakiku-text">KAKIKU</h1>
+    <img id="kakiku-logo" src="/fotoE/Stack.png" alt="Logo Kakiku" class="intro-logo">
+</div>
+
+    <audio id="intro-sound" src="/audio/intro.mp3" preload="auto"></audio>
+    <audio id="thump-sound" src="/audio/introConti.mp3" preload="auto"></audio>
+
+    <script src="Tts.js"></script>
+</body>
+</html>
+

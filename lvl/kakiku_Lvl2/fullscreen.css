@@ -1,0 +1,111 @@
+/* ========================================================= */
+/* ===== GAYA KHUSUS HANYA UNTUK MODE FULLSCREEN (VERSI BARU) ===== */
+/* ========================================================= */
+
+/* 1. Mengatur ulang layout utama dengan order */
+.fullscreen-mode .main-container {
+    padding: 20px;
+    gap: 20px;
+    display: flex; /* Pastikan display flex aktif */
+}
+
+/* KUNCI: Menetapkan urutan untuk setiap kolom utama */
+.fullscreen-mode .game-area {
+    order: 1; /* Kolom pertama (kiri) */
+    flex: 1;  /* Biarkan area game tetap fleksibel dan besar */
+}
+.fullscreen-mode .controls-panel {
+    order: 2; /* Kolom kedua (tengah) - SEBAGAI PEMBATAS */
+}
+.fullscreen-mode .clues-area {
+    order: 3; /* Kolom ketiga (kanan) */
+}
+
+
+
+
+/* 2. Styling panel kontrol sebagai pembatas di tengah */
+/* Ganti semua blok .fullscreen-mode .controls-panel dengan yang ini */
+
+.fullscreen-mode .controls-panel {
+    /* --- Atribut Layout & Posisi --- */
+    display: flex;
+    flex-direction: column;
+    align-items: center;      /* Membuat semua tombol berada di tengah (horizontal) */
+    justify-content: flex-start; /* Memulai dari atas */
+    order: 3;                 /* Memastikan panel ini ada di urutan ketiga (kanan) */
+    flex-shrink: 0;           /* Mencegah panel menyusut */
+    
+    /* --- Atribut Ukuran & Spasi --- */
+    width: 90px;              /* Lebar yang lebih ramping, sesuai untuk tombol bulat */
+    padding: 20px 10px;       /* Ruang di dalam panel (atas/bawah 20px, kiri/kanan 10px) */
+    gap: 20px;                /* Jarak vertikal antar tombol */
+    
+    /* --- Atribut Tampilan Visual --- */
+    background-color: rgba(0, 0, 0, 0.25); /* Latar belakang gelap transparan */
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Garis tepi halus */
+    border-radius: 25px;      /* Sudut yang sangat melengkung */
+}
+
+/* 3. Mengatur ulang Level/Timer/Skor menjadi vertikal (tetap sama) */
+.fullscreen-mode .level-timer {
+    flex-direction: column; 
+    width: 100%; 
+    gap: 10px;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    background-color: transparent;
+}
+
+/* 4. Menyesuaikan setiap badge di dalam panel (tetap sama) */
+.fullscreen-mode .level-badge,
+.fullscreen-mode .timer-badge,
+.fullscreen-mode .score-badge {
+    border-right: none;
+    width: 100%;
+    padding: 10px 5px; 
+    background-color: rgba(255, 255, 255, 0.1); 
+    border-radius: 10px;
+    color: white; 
+}
+
+.fullscreen-mode .score-badge i {
+    color: #ffc107;
+}
+
+/* 5. Menghilangkan latar belakang dari grup tombol utama (tetap sama) */
+.fullscreen-mode #main-controls {
+    background-color: transparent;
+    padding: 0;
+    width: auto;
+}
+
+/* 6. MEMPERBESAR AREA GAME GRID (tetap sama) */
+.fullscreen-mode .grid-wrapper {
+    width: 115vh;
+    height: 85vh;
+}
+
+
+.fullscreen-mode .grid-container {
+    width: 100%;
+    height: 100%;
+}
+
+
+
+/* Sembunyikan footer di fullscreen agar tidak mengganggu */
+.fullscreen-mode .footer {
+    display: none;
+}
+
+/* Add animation for new controls visibility */
+.fullscreen-controls-wrapper.hidden {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.fullscreen-controls-wrapper.visible {
+    opacity: 1;
+}

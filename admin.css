@@ -1,0 +1,340 @@
+/* === BACKGROUND ANIMASI & GLOBAL STYLES === */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+html, body { 
+    min-height: 100vh; 
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; 
+}
+body { 
+    background-color: #192223; 
+}
+.crossword-bg { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    opacity: 0.15; 
+    z-index: 1; 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, 35px); 
+    grid-template-rows: repeat(auto-fill, 35px); 
+}
+.crossword-cell-bg { 
+    width: 35px; 
+    height: 35px; 
+    border: 1px solid rgba(255, 255, 255, 0.2); 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    color: white; 
+    font-size: 10px; 
+    opacity: 0; 
+    animation: cellBlink 4s infinite; 
+}
+@keyframes cellBlink { 
+    0%, 100% { opacity: 0; transform: scale(0.8); } 
+    30% { opacity: 1; transform: scale(1); } 
+    60% { opacity: 0.6; } 
+}
+
+
+
+
+
+/* === LEVEL SELECTOR STYLES === */
+.level-selector-container {
+    background-color: #f0f8ff; /* Warna biru muda yang lembut */
+    border-left: 5px solid #007bff;
+    padding: 15px 20px;
+    margin-bottom: 25px;
+    border-radius: 5px;
+}
+.level-selector-container label {
+    display: block;
+    margin-bottom: 10px;
+    color: #05413b;
+    font-size: 16px;
+}
+#level-selector {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+#current-target-display {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #555;
+    font-style: italic;
+    background-color: #e9ecef;
+    padding: 8px 12px;
+    border-radius: 4px;
+}
+
+
+
+
+/* === MAIN LAYOUT & CONTAINER === */
+.page-wrapper { 
+    display: flex; 
+    justify-content: center; 
+    padding: 30px 20px; 
+    position: relative; 
+    z-index: 2; 
+    min-height: 100vh; 
+}
+.container { 
+    position: relative; /* <-- PERUBAHAN PENTING: Menjadi acuan posisi untuk popup */
+    width: 90%; 
+    max-width: 900px; 
+    background: white; 
+    padding: 30px; 
+    border-radius: 8px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+    margin-bottom: 50px; 
+}
+h1, h2, h3 { 
+    color: #05413b; 
+    margin-bottom: 15px; 
+}
+h1 { margin-bottom: 25px; }
+p { 
+    color: #555; 
+    margin-bottom: 20px; 
+    line-height: 1.6; 
+}
+hr { 
+    border: none; 
+    border-top: 1px solid #eee; 
+    margin: 30px 0; 
+}
+input[type="file"] { 
+    display: block; 
+    margin: 10px 0 20px 0; 
+    font-size: 14px; 
+}
+
+/* === BUTTONS & FORMS === */
+.button-group { 
+    display: flex; 
+    gap: 15px; 
+}
+button { 
+    background-color: #28a745; 
+    color: white; 
+    padding: 12px 20px; 
+    border: none; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    font-size: 16px; 
+    font-weight: bold; 
+    transition: background-color 0.2s, opacity 0.2s; 
+}
+button:hover:not(:disabled) { 
+    background-color: #218838; 
+}
+button:disabled { 
+    background-color: #9E9E9E; 
+    cursor: not-allowed; 
+    opacity: 0.7; 
+}
+.tutorial-section { 
+    text-align: right; 
+    margin-bottom: 25px; 
+    background-color: #eef7f7; 
+    padding: 15px; 
+    border-radius: 5px; 
+}
+.tutorial-btn { 
+    display: inline-block; 
+    padding: 6px 12px; 
+    font-size: 12px; 
+    background-color: #007bff; 
+    color: white; 
+    text-decoration: none; 
+    border-radius: 4px; 
+}
+.tutorial-btn:hover { 
+    background-color: #0056b3; 
+}
+.home-btn-container { 
+    text-align: center; 
+    margin-top: 40px; 
+}
+.home-btn { 
+    display: inline-block; 
+    padding: 12px 25px; 
+    background-color: #6c757d; 
+    color: white; 
+    text-decoration: none; 
+    border-radius: 5px; 
+}
+.home-btn:hover { 
+    background-color: #5a6268; 
+}
+
+/* === GENERATOR OUTPUT STYLES === */
+#visual-grid { 
+    display: grid; 
+    margin-top: 15px; 
+    border: 2px solid #333; 
+    width: fit-content; 
+}
+.grid-cell { 
+    width: 30px; 
+    height: 30px; 
+    border: 1px solid #ccc; 
+    background-color: #f8f8f8; 
+    text-align: center; 
+    line-height: 30px; 
+    font-weight: bold; 
+    text-transform: uppercase; 
+    font-size: 14px; 
+}
+.grid-cell.filled { 
+    background-color: #e0f7fa; 
+}
+.raw-output-container { 
+    margin-top: 30px; 
+    border: 1px solid #ddd; 
+    border-radius: 8px; 
+    overflow: hidden; 
+}
+.raw-output-header { 
+    background-color: #f7f7f7; 
+    padding: 0; 
+}
+#toggle-raw-output-btn { 
+    width: 100%; 
+    background-color: #e9ecef; 
+    color: #495057; 
+    padding: 12px 15px; 
+    border: none; 
+    cursor: pointer; 
+    font-size: 16px; 
+    font-weight: bold; 
+    text-align: left; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+#toggle-raw-output-btn:hover { 
+    background-color: #dee2e6; 
+}
+#toggle-icon { 
+    transition: transform 0.3s ease; 
+}
+#toggle-raw-output-btn.active #toggle-icon { 
+    transform: rotate(180deg); 
+}
+pre#raw-output { 
+    background-color: #2d2d2d; 
+    color: #f0f0f0; 
+    padding: 15px; 
+    border-radius: 0 0 8px 8px; 
+    white-space: pre-wrap; 
+    word-wrap: break-word; 
+    margin-top: 0; 
+    max-height: 400px; 
+    overflow-y: auto; 
+}
+#raw-output.hidden { 
+    display: none; 
+}
+
+/* ======================================================= */
+/* ===== BLOK CSS FINAL UNTUK POPUP ADMIN (GANTI SEMUA ATURAN POPUP LAMA DENGAN INI) ===== */
+/* ======================================================= */
+
+/* Kita tidak lagi menggunakan .hidden untuk popup ini.
+   Visibilitas diatur oleh #feedback-overlay dan class .visible */
+
+/* 1. Overlay Latar Gelap (Menutupi Seluruh Layar) */
+#feedback-overlay {
+    /* Menggunakan position: fixed agar selalu relatif ke layar browser */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw; /* 100% lebar viewport */
+    height: 100vh; /* 100% tinggi viewport */
+    background-color: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
+    
+    /* z-index super tinggi untuk memastikan di lapisan paling atas */
+    z-index: 99999;
+
+    /* Trik Flexbox untuk memposisikan anak-nya (popup) tepat di tengah */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* Kontrol Visibilitas dengan Opacity untuk animasi halus */
+    opacity: 0;
+    pointer-events: none; /* Tidak bisa diklik saat transparan */
+    transition: opacity 0.3s ease-in-out;
+}
+
+/* Class .visible ini akan ditambahkan oleh JavaScript untuk menampilkan popup */
+#feedback-overlay.visible {
+    opacity: 1;
+    pointer-events: all; /* Bisa diklik saat terlihat */
+}
+
+/* 2. Kotak Popup Utama */
+/* Cari selector ini di admin.css dan ganti dengan yang di bawah */
+
+#feedback-popup { 
+    /* Desain (background, border, dll) tetap sama */
+    background: #2c3e50; 
+    color: #ecf0f1;     
+    border: 2px solid #3498db; 
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(52, 152, 219, 0.5);
+    
+    /* Pengaturan ukuran & padding (tetap sama) */
+    padding: 35px 45px;
+    text-align: center;
+    min-width: 320px;
+    max-width: 450px;
+    
+    /* ===== PERUBAHAN UTAMA ADA DI SINI ===== */
+    /* Menggunakan Flexbox untuk layout */
+    display: flex; 
+    flex-direction: column;  /* Menyusun elemen secara vertikal (spinner di atas, teks di bawah) */
+    align-items: center;     /* Memposisikan semua elemen tepat di tengah secara horizontal */
+    /* ======================================= */
+
+    /* Animasi saat muncul (tetap sama) */
+    transform: scale(0.9);
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Membuat popup membesar saat overlay-nya muncul */
+#feedback-overlay.visible #feedback-popup {
+    transform: scale(1);
+}
+
+/* 3. Teks di dalam Popup */
+#feedback-text {
+    color: #ecf0f1;   
+     font-size: 18px;
+     font-weight: bold;
+     margin-top: 15px;
+}
+
+/* 4. Spinner di dalam Popup */
+#feedback-spinner {
+    display: none; /* JavaScript akan mengubah ini menjadi 'block' saat loading */
+}
+
+/* 5. State Khusus untuk Popup Sukses */
+#feedback-popup.success-state {
+     background: #1e4640; /* Latar hijau tua */
+     border-color: #2ecc71; /* Border hijau terang */
+     box-shadow: 0 0 25px rgba(46, 204, 113, 0.5); /* Efek glow hijau */
+}

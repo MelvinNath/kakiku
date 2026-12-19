@@ -1,0 +1,520 @@
+<!-- [Mulai dari <html> sampai </html>] -->
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Choose Profile</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #192223;
+      overflow: hidden;
+    }
+
+    header {
+      background: white;
+      border-bottom: 8px solid #4EB9BA;
+      padding: 8px 20px;
+    }
+
+    .binus-logo {
+      width: 100px;
+      height: auto;
+      display: flex;
+      align-items: center;
+    }
+
+    .game-container {
+      position: relative;
+      height: calc(100vh - 56px);
+      overflow: hidden;
+    }
+
+    .crossword-bg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, 35px);
+      grid-template-rows: repeat(auto-fill, 35px);
+      opacity: 0.15;
+      z-index: 0;
+    }
+
+    .crossword-cell {
+      width: 35px;
+      height: 35px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 10px;
+      opacity: 0;
+      animation: cellBlink 4s infinite;
+    }
+
+    @keyframes cellBlink {
+
+      0%,
+      100% {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+
+      30% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      60% {
+        opacity: 0.6;
+      }
+    }
+
+    .choose-header {
+      color: #4EB9BA;
+      text-align: center;
+      font-size: 32px;
+      /* Diperbesar */
+      margin-top: 25px;
+      margin-bottom: 20px;
+      /* Tambah margin bawah */
+      z-index: 2;
+      position: relative;
+      font-weight: bold;
+    }
+
+    .profile-wrapper {
+      margin: 20px auto 0;
+      display: grid;
+      grid-template-columns: repeat(4, 120px);
+      justify-content: center;
+      gap: 30px;
+      /* Nilai gap diperbesar untuk memberi jarak */
+      z-index: 2;
+      position: relative;
+    }
+
+    .profile-card {
+      width: 95px;
+      height: 95px;
+      background-color: #e0f7f7;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.3s;
+      border: 5px solid transparent;
+      transform: translateZ(0);
+      /* Tambahan untuk stabilitas rendering */
+    }
+
+    .profile-card:hover {
+      transform: scale(1.1);
+      border-color: #4EB9BA;
+    }
+
+    .profile-card img {
+      width: 70px;
+      /* Diperbesar */
+      height: 70px;
+      /* Diperbesar */
+    }
+
+    .selected {
+      border-color: green !important;
+
+    }
+
+    .slider-wrapper {
+      display: none;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      z-index: 3;
+      position: absolute;
+      /* Ubah ke absolute */
+      top: 50%;
+      /* Posisikan di tengah vertikal */
+      left: 50%;
+      /* Posisikan di tengah horizontal */
+      transform: translate(-50%, -60%);
+      /* Sesuaikan posisi agar lebih pas di atas tombol confirm */
+    }
+
+    .slider-card {
+      width: 250px;
+      /* Diperbesar */
+      height: 250px;
+      /* Diperbesar */
+      background-color: #e0f7f7;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 5px solid transparent;
+      transition: all 0.4s ease;
+    }
+
+    .slider-card img {
+      width: 180px;
+      /* Diperbesar */
+      height: 180px;
+      /* Diperbesar */
+    }
+
+
+    .slider-btn {
+      background-color: #4EB9BA;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .toggle-btn,
+    .confirm-btn {
+      position: fixed;
+      z-index: 10;
+      background: #4EB9BA;
+      color: white;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .toggle-btn {
+      bottom: 20px;
+      left: 20px;
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+    }
+
+    .confirm-btn {
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 12px 30px;
+      /* Diperbesar */
+      border-radius: 12px;
+      font-size: 18px;
+      /* Diperbesar */
+      font-weight: bold;
+    }
+
+    .popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      color: green;
+      padding: 20px 40px;
+      border-radius: 12px;
+      z-index: 999;
+      animation: fadeout 2s ease-out forwards;
+    }
+
+    @keyframes fadeout {
+
+      0%,
+      70% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+        display: none;
+      }
+    }
+
+    .final-container {
+      background: white;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .loading-circle {
+      border: 6px solid #ccc;
+      border-top: 6px solid #4EB9BA;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      animation: spin 1s linear infinite;
+      margin-top: 20px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* === Gaya Khusus Saat Mode Slider Aktif === */
+
+    /* Transisi halus untuk elemen yang akan digerakkan */
+    .choose-header,
+    .confirm-btn {
+      transition: all 0.4s ease-in-out;
+    }
+
+    /* Saat slider aktif, turunkan judul */
+    body.slider-active .choose-header {
+      transform: translateY(10vh);
+      /* Sesuaikan nilai vh jika perlu */
+    }
+
+    /* Saat slider aktif, naikkan tombol confirm */
+    body.slider-active .confirm-btn {
+      bottom: 12vh;
+      /* Sesuaikan nilai vh jika perlu */
+    }
+
+    /* === Gaya Dinamis untuk Tombol Toggle === */
+
+    /* Beri transisi warna pada tombol toggle */
+    .toggle-btn {
+      transition: background-color 0.3s ease;
+    }
+
+    /* Gelapkan warna tombol saat mode slider aktif */
+    body.slider-active .toggle-btn {
+      background-color: #317a7b;
+      /* Warna lebih gelap dari #4EB9BA */
+    }
+  </style>
+</head>
+
+<body>
+  <header><img src="/fotoE/binus1.png" class="binus-logo" alt="Logo BINUS"></header>
+
+  <div class="game-container">
+    <div class="crossword-bg" id="crosswordBg"></div>
+
+    <div class="choose-header">Choose Your Profile</div>
+
+    <div class="profile-wrapper" id="cardView">
+      <!-- 15 gambar -->
+      <div class="profile-card"><img src="/welcome/Profile Image/Emoji (1).png"></div>
+      <div class="profile-card"><img src="/welcome/Profile Image/Emoji (2).png"></div>
+      <div class="profile-card"><img src="/welcome/Profile Image/Emoji (3).png"></div>
+      <div class="profile-card"><img src="/welcome/Profile Image/Emoji (4).png"></div>
+      <div class="profile-card"><img src="/welcome/Profile Image/Emoji (5).png"></div>
+      <div class="profile-card"><img src="/welcome/Profile Image/Emoji (6).png"></div>
+      <div class="profile-card"><img src="/welcome/Profile Image/Emoji (7).png"></div>
+      <div class="profile-card"><img src="/welcome/Profile Image/Emoji (8).png"></div>
+      <div class="profile-card"><img src="/welcome/Profile Image/Emoji (9).png"></div>
+      <div class="profile-card"><img src="/welcome/Profile Image/Emoji (10).png"></div>
+      <div class="profile-card"><img src="/welcome/Profile Image/Emoji (11).png"></div>
+      <div class="profile-card"><img src="/welcome/Profile Image/Emoji (12).png"></div>
+      <div class="profile-card"><img src="/welcome/Profile Image/Emoji (13).png"></div>
+      <div class="profile-card"><img src="/welcome/Profile Image/Emoji.png"></div>
+      <div class="profile-card"><img src="/welcome/Profile Image/Group 46.png"></div>
+
+    </div>
+
+    <div class="slider-wrapper" id="sliderView">
+      <button class="slider-btn" onclick="prevSlide()">‹</button>
+      <div class="slider-card" id="sliderCard"></div>
+      <button class="slider-btn" onclick="nextSlide()">›</button>
+    </div>
+
+    <button class="toggle-btn" onclick="toggleView()" title="change view">🔁</button>
+    <button class="confirm-btn" onclick="confirmProfile()">Confirm</button>
+  </div>
+  <script>
+    // === FUNGSI AUDIO BARU ===
+    // Audio untuk klik tombol biasa (Confirm, Toggle, Slider Arrows)
+    function playButtonClickSound() {
+      const clickSound = new Audio('/audio/click-sound.mp3.mp3');
+      clickSound.play();
+    }
+
+    // Audio khusus untuk saat memilih gambar profil
+    function playProfileSelectSound() {
+      const clickSound = new Audio('/audio/click-sound.mp3.mp3');
+      clickSound.play();
+    }
+
+    // Variabel global
+    let selectedImg = null;
+    let selectedIndex = null;
+    let isSlider = false;
+    let currentSlide = 0;
+
+    // Pindahkan variabel ini ke sini tanpa diisi dulu
+    let profiles = [];
+    const cardView = document.getElementById('cardView');
+    const sliderView = document.getElementById('sliderView');
+    const sliderCard = document.getElementById('sliderCard');
+
+    // Nama rahasia untuk admin
+    const ADMIN_NICKNAME = 'KAKIKUsp';
+    const ADMIN_AVATAR_SRC = '/welcome/Profile Image/adminvatar.jpeg';
+
+    // Jalankan kode ini saat halaman selesai dimuat
+    document.addEventListener('DOMContentLoaded', function () {
+      const nickname = sessionStorage.getItem('nicknameForProfilePage');
+
+      if (nickname === ADMIN_NICKNAME) {
+        const adminCard = document.createElement('div');
+        adminCard.className = 'profile-card';
+        adminCard.innerHTML = `<img src="${ADMIN_AVATAR_SRC}">`;
+        cardView.appendChild(adminCard);
+      }
+
+      // PENTING: Isi array 'profiles' SETELAH avatar admin mungkin ditambahkan
+      profiles = Array.from(document.querySelectorAll('.profile-card img')).map(img => img.src);
+
+      attachCardClickListeners();
+      generateCrossword();
+    });
+
+    // Fungsi untuk memasang event listener pada semua kartu profil
+    function attachCardClickListeners() {
+      document.querySelectorAll('.profile-card').forEach((card, i) => {
+        card.addEventListener('click', () => {
+          playProfileSelectSound(); // Panggil audio pemilihan profil
+          document.querySelectorAll('.profile-card').forEach(c => c.classList.remove('selected'));
+          card.classList.add('selected');
+          selectedImg = card.querySelector('img').src;
+          selectedIndex = i;
+        });
+      });
+    }
+
+    // MODIFIKASI FUNGSI CONFIRM PROFILE
+    function confirmProfile() {
+      playButtonClickSound(); // Panggil audio tombol
+      if (!selectedImg) {
+        return alert("Pilih profil terlebih dahulu.");
+      }
+
+      const nickname = localStorage.getItem('nickname');
+      if (nickname === ADMIN_NICKNAME && selectedImg.includes('adminvatar.jpeg')) {
+        alert('Admin access granted. Redirecting...');
+        window.location.href = '../admin.html';
+        return;
+      }
+
+      localStorage.setItem("selectedProfile", selectedImg);
+
+      const popup = document.createElement('div');
+      popup.className = 'popup';
+      popup.textContent = 'Profile Saved';
+      document.body.appendChild(popup);
+
+      setTimeout(() => {
+        popup.remove();
+        const container = document.createElement('div');
+        container.className = 'final-container';
+        container.innerHTML = `<img src="${selectedImg}" width="120"><div class="loading-circle"></div>`; // Ukuran disesuaikan
+        document.body.appendChild(container);
+        setTimeout(() => window.location.href = '/home/h_start.html', 4000);
+      }, 2000);
+    }
+
+    // === MODIFIKASI LOGIKA SLIDER ===
+    function showSliderCard() {
+      // Tampilkan gambar pada slider
+      sliderCard.innerHTML = `<img src="${profiles[currentSlide]}" alt="Profile Image">`;
+
+      // LOGIKA BARU: Otomatis memilih profil DAN memberikan visual
+      selectedIndex = currentSlide;
+      selectedImg = profiles[currentSlide];
+
+      // Tambahkan kembali kelas 'selected' untuk visual border hijau
+      sliderCard.classList.add('selected');
+      sliderCard.onclick = null; // Klik tetap tidak diperlukan
+    }
+    function toggleView() {
+      playButtonClickSound();
+      isSlider = !isSlider;
+
+      const toggleBtn = document.querySelector('.toggle-btn');
+
+      if (isSlider) {
+        document.body.classList.add('slider-active');
+        toggleBtn.title = 'change view to card'; // Update title untuk mode slider
+      } else {
+        document.body.classList.remove('slider-active');
+        toggleBtn.title = 'change view to slider'; // Update title untuk mode card
+      }
+
+      cardView.style.display = isSlider ? 'none' : 'grid';
+      sliderView.style.display = isSlider ? 'flex' : 'none';
+
+      if (isSlider) {
+        if (selectedIndex === null) {
+          currentSlide = 0;
+        } else {
+          currentSlide = selectedIndex;
+        }
+        showSliderCard();
+      }
+    }
+    function prevSlide() {
+      playButtonClickSound(); // Panggil audio tombol
+      currentSlide = (currentSlide - 1 + profiles.length) % profiles.length;
+      showSliderCard();
+    }
+
+    function nextSlide() {
+      playButtonClickSound(); // Panggil audio tombol
+      currentSlide = (currentSlide + 1) % profiles.length;
+      showSliderCard();
+    }
+
+    // --- FUNGSI-FUNGSI LAIN (TIDAK BERUBAH) ---
+    function generateCrossword() {
+      const bg = document.getElementById('crosswordBg');
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      const cols = Math.ceil(window.innerWidth / 35);
+      const rows = Math.ceil(window.innerHeight / 35);
+      bg.innerHTML = '';
+      for (let i = 0; i < cols * rows; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'crossword-cell';
+        cell.textContent = chars[Math.floor(Math.random() * chars.length)];
+        cell.style.animationDelay = `${Math.random() * 3}s`;
+        bg.appendChild(cell);
+      }
+    }
+
+    document.addEventListener('wheel', (e) => {
+      if (e.ctrlKey) e.preventDefault();
+    }, { passive: false });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && (e.key === '+' || e.key === '-' || e.key === '0')) {
+        e.preventDefault();
+      }
+    });
+  </script>
+
+</body>
+
+</html>

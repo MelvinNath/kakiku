@@ -1,0 +1,34 @@
+.menu-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  gap: 100px; /* dikurangi dari 400px agar lebih proporsional */
+  padding: 40px 0;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  align-items: left; /* tombol jadi rata tengah */
+}
+
+.buttons button {
+  background-color: #94e5db;
+  border: none;
+  box-shadow: 6px 6px 0px #4d9897;
+  border-radius: 25px;
+  font-size: 24px;
+  padding: 20px 50px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  min-width: 250px; /* agar semua tombol minimal punya lebar sama */
+  text-align: center;
+}
+
+.buttons button:hover {
+  transform: scale(1.05);
+}

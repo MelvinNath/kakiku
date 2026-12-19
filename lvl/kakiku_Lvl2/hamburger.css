@@ -1,0 +1,13 @@
+
+
+/* 1. SECARA DEFAULT, sembunyikan tombol hamburger. */
+.hamburger-btn {
+  display: none !important; /* Kita gunakan !important untuk memastikan aturan ini menang */
+}
+
+.fullscreen-mode .hamburger-btn {
+  display: flex !important; /* Tampil sebagai flexbox (mengambil gaya dari .control-button) */
+  background-color: #7fcec7 !important; /* Warna berbeda agar menonjol */
+  order: -1; /* Selalu di paling atas */
+  margin-bottom: 10px; /* Jarak ke bawah */
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Puzzle Generator</title>
+    
+    <link rel="stylesheet" href="admin.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+    
+    <script src="admin.js" defer></script>
+</head>
+<body>
+    <div class="crossword-bg" id="crosswordBg"></div>
+
+    <div class="page-wrapper">
+        <div class="container">
+            <h1>Admin Puzzle Generator</h1>
+            
+             <div class="tutorial-section">
+                <p>To better understand how this admin page works, you can open the tutorial.</p>
+                <a href="testtutorialadmin1.html" target="_blank" class="tutorial-btn">Open Tutorial</a>
+            </div>
+            
+
+
+             <div class="level-selector-container">
+                <label for="level-selector"><strong>Targeting Page Puzzle:</strong></label>
+                <select id="level-selector">
+                    <option value="1" selected>Crossword Level 1</option>
+                    <option value="2">Crossword Level 2</option>
+                    <option value="3">Crossword Level 3</option>
+                    <option value="normal">Crossword Normal</option>
+                </select>
+                     <div id="current-target-display">
+                   Currently targeting: <strong>Puzzle Level 1</strong>
+                </div>
+            </div>
+
+
+           
+            <hr>
+
+            <h2>Step 1: Upload CSV File</h2>
+            <p>Ensure the CSV file has `question` and `answer` headers. Max 50 words.</p>
+            <input type="file" id="csv-file-input" accept=".csv">
+            
+            <div class="button-group">
+                <button id="generate-button">Generate Puzzle</button>
+                <button id="save-button" disabled>Save Puzzle to localStorage</button>
+            </div>
+
+            <hr>
+
+            <h2>Step 2: Generator Result</h2>
+            <h3>Visual Representation:</h3>
+            <div id="visual-grid-container">
+                 <div id="visual-grid"></div>
+            </div>
+
+            <div class="raw-output-container">
+                <div class="raw-output-header">
+                    <button id="toggle-raw-output-btn">
+                        Final `puzzleData` (Ready to be Saved)
+                        <span id="toggle-icon">▼</span>
+                    </button>
+                </div>
+                <pre id="raw-output" class="hidden"></pre>
+            </div>
+            
+            <div class="home-btn-container">
+                <a href="index.html" class="home-btn">Back to Home</a>
+            </div>
+
+        
+
+        </div> </div> 
+    <div id="feedback-overlay" class="hidden">
+        <div id="feedback-popup">
+            <canvas id="feedback-spinner" width="80" height="80"></canvas>
+            <p id="feedback-text"></p>
+        </div>
+    </div>
+    
+    
+    </body>
+</html>

@@ -1,0 +1,493 @@
+/* ========================================================= */
+/* ===== LAYOUT FINAL - BODY SEBAGAI KANVAS UTAMA ===== */
+/* ========================================================= */
+
+/* --- 1. Pengaturan Dasar Halaman --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: Arial, sans-serif;
+}
+
+/* --- 2. BODY sebagai Kanvas Utama Aplikasi --- */
+/* --- 2. BODY sebagai Kanvas Utama Aplikasi --- */
+body {
+  height: 100vh;
+  width: 100vw;
+  background-color: #05413b;
+  position: relative; 
+  overflow: hidden; /* <-- KUNCI: Mematikan semua jenis scroll */
+  display: flex;
+  flex-direction: column;
+}
+/* --- 3. Background Animasi di Body --- */
+.crossword-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(45px, 1fr));
+    grid-template-rows: repeat(auto-fill, minmax(45px, 1fr));
+    opacity: 0.15;
+    z-index: 0; /* Diletakkan di paling belakang */
+}
+
+.crossword-cell-bg {
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    animation: cellBlink 5s infinite;
+}
+
+/* ========================================================= */
+/* ===== LAYOUT FINAL DEFINITIF (SETELAH FIX HTML) ===== */
+/* ========================================================= */
+
+
+
+/* Membuat header tetap di atas dengan tinggi yang pasti */
+.header {
+    position: fixed; /* Kunci agar header tetap di atas saat scroll */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px; /* Beri tinggi pasti untuk header */
+    background-color: white;
+    padding: 10px 25px;
+    border-bottom: 5px solid #7ECFCE;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Mendorong semua konten ke bawah seukuran header */
+.container {
+    margin-top: 80px; /* <-- PENTING: Mendorong konten ke bawah */
+    flex-grow: 1;
+    display: flex;
+    min-height: 0;
+}
+
+/* Wadah utama yang menampung game dan clues */
+.main-container {
+    width: 100%;
+    display: flex;
+    padding: 20px; /* Memberi "bingkai" di sekeliling konten */
+    box-sizing: border-box;
+}
+
+.game-area {
+    flex: 1; 
+    display: flex;
+    flex-direction: column; /* Wajib: Menyusun badge di atas grid */
+    gap: 15px; 
+    min-width: 0;
+    justify-content: center; 
+    align-items: center;     
+}
+
+
+/* Area Petunjuk (Across & Down) */
+.clues-area {
+    flex-shrink: 0; /* <-- KUNCI #3: Jangan biarkan area petunjuk ini menyusut juga! */
+    width: 350px; /* Beri lebar eksplisit */
+    margin-left: 30px;
+    display: flex; /* (Pastikan ini tetap ada) */
+    flex-direction: column; /* (Pastikan ini tetap ada) */
+}
+
+/* Pastikan semua konten game berada di layer paling atas */
+.main-container > * {
+    z-index: 1;
+}
+
+@keyframes cellBlink {
+  0%, 100% { opacity: 0; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+
+/*experiment*/
+/* CSS untuk wrapper baru agar badge dan grid tersusun vertikal */
+.main-game-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-width: 0;
+    justify-content: center;
+    /* TAMBAHKAN PADDING DI SINI untuk memberi bingkai pada kedua anaknya */
+    padding: 0 10px; 
+}
+
+/* GANTI TOTAL BLOK .grid-wrapper ANDA DENGAN INI */
+.grid-wrapper {
+        /* HAPUS ATURAN UKURAN LAMA (width: 820px, height: 620px) */
+      position: relative;
+    /* KUNCI: UKURAN BARU LEBIH LEBAR (HORIZONTAL) DENGAN PIXEL TETAP */
+    width: 950px; /* Jauh lebih lebar, bisa Anda sesuaikan */
+    height: 570px; /* Lebih pendek untuk memastikan batas bawah terlihat */
+    
+    /* Properti lain untuk tampilan (tetap sama) */
+    background-color: transparent;
+    border: 3px solid white; 
+    border-radius: 15px;
+    padding: 10px; 
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    display: flex; 
+    align-items: center;
+    justify-content: center;
+}
+
+/* Langkah 2: Jadikan #grid sebagai CONTAINER HITAM TRANSPARAN */
+/* GANTI TOTAL BLOK #grid ANDA DENGAN INI */
+#grid {
+    /* Mengisi ruang yang tersedia di dalam .grid-wrapper */
+    width: 100%;  
+    height: 100%; 
+    
+    /* HAPUS 'aspect-ratio: 1 / 1;' agar tidak memaksakan bentuk kotak */
+
+    /* Properti lain untuk tampilan (tetap sama) */
+    background-color: rgba(0, 0, 0, 0.4);
+    padding: 15px; 
+    border-radius: 10px;
+    display: grid;
+    gap: 2px; 
+    /* TAMBAHKAN DUA BARIS INI */
+    justify-content: center; /* Menengahkan grid secara horizontal */
+    align-content: center;   /* Menengahkan grid secara vertikal */
+}
+
+
+/* Style TERPADU untuk semua badge */
+/* PASTIKAN ATURAN INI SEPERTI DI BAWAH INI */
+/* GANTI TOTAL BLOK BADGE ANDA DENGAN INI */
+.level-badge, .timer-badge, .score-badge {
+    /* Hapus semua gaya visual lama */
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    
+    /* Atur agar teks tetap di tengah dan fleksibel */
+    flex: 1;
+    text-align: center;
+    font-weight: bold;
+    color: #333;
+    font-size: 1rem;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Tambahkan garis pemisah vertikal */
+.level-badge, .timer-badge {
+    border-right: 1px solid #d0d0d0;
+}
+/* Mengembalikan warna bintang menjadi oranye/kuning */
+.score-badge i {
+    color: #ffc107;
+    margin-right: 8px;
+    /* Kita akan menganimasikan ini, jadi transisi bisa ditambahkan */
+    transition: all 0.3s ease;
+}
+
+/* GANTI TOTAL BLOK .level-timer ANDA DENGAN INI */
+.level-timer {
+    display: flex;
+    justify-content: space-around; /* Menyebar elemen di dalamnya secara merata */
+    align-items: center;
+    
+    /* KUNCI: Jadikan kontainer sebagai panel persegi panjang */
+    width: 50%; /* Lebar panel (bisa disesuaikan, misal: 400px) */
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 8px 15px; /* Dibuat lebih tipis (padding atas/bawah kecil) */
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    border: 1px solid #ddd;
+}
+
+
+/* ======================================= */
+/* ===== ANIMASI BINTANG SKOR BARU ===== */
+/* ======================================= */
+
+/* Kelas ini akan kita tambahkan & hapus via JavaScript */
+.score-badge i.star-animate {
+    animation: score-star-pulse 1s ease-in-out;
+}
+
+/* Definisi animasi "kedipan" */
+@keyframes score-star-pulse {
+  0% {
+    transform: scale(1);
+    color: #ffc107; /* Warna awal (kuning) */
+    text-shadow: none;
+  }
+  50% {
+    transform: scale(1.6); /* Membesar */
+    color: #ff9800; /* Warna menjadi Oranye saat berkedip */
+    text-shadow: 0 0 15px #ff9800, 0 0 25px rgba(255, 152, 0, 0.7); /* Efek glow oranye */
+  }
+  100% {
+    transform: scale(1);
+    color: #ffc107; /* Kembali ke warna awal */
+    text-shadow: none;
+  }
+}
+
+
+.controls-panel {
+    flex-shrink: 0; /* Pastikan panel tombol tidak ikut menyusut */
+    align-self: center;
+    margin-left: 15px; 
+}
+
+#main-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 80px;
+    height: auto;
+    /* KUNCI: Hitam (0,0,0) dengan tingkat opacity 20% (0.2) */
+    background-color: rgba(0, 0, 0, 0.2); 
+    /* Kembalikan sudut melengkung agar rapi */
+    border-radius: 15px;      
+    /* Kembalikan padding agar tombol tidak menempel di tepi */
+    padding: 15px 10px;       
+}
+
+/* Cari selector .cell */
+.cell {
+  /* HAPUS BARIS DI BAWAH INI */
+  /* aspect-ratio: 1 / 1; */ 
+
+  background-color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  border-radius: 2px;
+}
+
+
+
+@keyframes shake-locked {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+
+.cell.shake-locked {
+  animation: shake-locked 0.4s ease-in-out;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.binus-logo {
+  width: 100px;
+  height: auto;
+  margin-right: 5px;
+}
+
+
+
+
+/* =================================================================== */
+/* ===== BLOK FINAL UNTUK PANEL KONTROL (NORMAL & FULLSCREEN) ===== */
+/* =================================================================== */
+
+/* Overlay sekarang hanya berfungsi sebagai latar belakang blur */
+#zoom-overlay {
+    position: absolute; /* <-- Kembali gunakan absolute */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    background-color: rgba(27, 27, 27, 0.442);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    
+    /* KUNCI: Gunakan flexbox untuk menengahkan holder secara otomatis */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px; /* Kembalikan radius agar pas dengan wrapper */
+}
+
+/* Atur posisi holder menjadi absolut agar bisa diatur via JS */
+#cloned-word-holder {
+    /* position: absolute; <-- HAPUS BARIS INI */
+    display: flex;
+    gap: 8px;
+    /* Properti top, left, dan translate sudah dihapus dari JS */
+}
+
+/* KELAS BARU: Untuk posisi di TENGAH (untuk soal DOWN) */
+.zoom-overlay-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* KELAS BARU: Untuk posisi di KIRI (KHUSUS untuk soal ACROSS) */
+.zoom-overlay-left-align {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 0 50px;
+    box-sizing: border-box;
+}
+
+/* TAMBAHKAN DUA ATURAN BARU INI DI crosswordLvl1.css */
+
+/* Wrapper baru untuk menampung nomor dan kata yang di-zoom */
+.zoom-content-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Gaya untuk nomor petunjuk yang dipindahkan */
+.zoom-clue-number {
+    font-size: 2.5rem; /* Ukuran besar agar jelas */
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    /* Sedikit transparansi agar tidak terlalu mencolok */
+    opacity: 0.8; 
+}
+
+
+/* Ukuran sel kloning agar lebih besar dan jelas */
+#cloned-word-holder .cell {
+  width: 55px;
+  height: 55px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  border-radius: 6px;
+  background-color: white;
+}
+
+#cloned-word-holder .cell input {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+/* Style untuk highlight pada grid */
+input.highlight {
+  background-color: rgba(127, 206, 199, 0.3); /* Warna tema KAKIKU */
+}
+input.highlight-main {
+  background-color: rgba(251, 236, 106, 0.7); /* Warna kuning untuk sel aktif */
+}
+
+
+
+.empty-cell {
+  background-color: transparent;
+}
+
+.cell-number {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  font-size: 9px;
+  font-weight: bold;
+  color: #05413b;
+}
+
+input {
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  font-size: 10px;
+  border: none;
+  background-color: transparent;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+input:focus {
+  outline: none;
+  background-color: rgba(231, 255, 255, 0.3);
+}
+
+.cell.highlighted {
+    transition: background-color 0.4s ease-out; /* Animasi halus saat highlight */
+    background-color: rgb(235, 252, 161);
+}
+
+
+/* UPDATED: Fix for correct answers */
+.correct {
+  background-color: #d4edda !important;
+}
+
+.wrong {
+  background-color: #f8d7da;
+}
+
+.cell.locked {
+  background-color: #e0f2e9; /* Warna hijau lembut untuk penanda */
+  /* HAPUS SEMUA properti lain seperti pointer-events, user-select, dll. */
+}
+
+.cell.locked input {
+  color: #2e7d32; /* Warna teks lebih gelap agar terbaca */
+  font-weight: bold;
+}
+
+.animated-text {
+  font-size: 24px;
+  font-weight: bold;
+  background-size: 400% 400%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation-duration: 3s; /* Durasi animasi warna */
+  animation-iteration-count: infinite;
+}
+
+/* Gaya khusus untuk "KAKIKU" (gradien pelangi) */
+.kakiku-style {
+  background-image: linear-gradient(45deg, #ff0000, #ff8000, #ffff00, #80ff00, #00ff00, #00ff80, #00ffff, #0080ff, #0000ff, #8000ff, #ff00ff, #ff0080);
+  animation-name: rainbow-cycle;
+}
+
+/* Gaya khusus untuk "Accounting Laboratory" (gradien hijau toska) */
+.copyright-style {
+  background-image: linear-gradient(45deg, #7fcec7, #05413b, #7fcec7);
+  animation-name: rainbow-cycle;
+}
+
+/* Kelas untuk menyembunyikan elemen */
+.hidden {
+  display: none !important;
+}
+
+/* Keyframes untuk animasi gradien warna */
+@keyframes rainbow-cycle {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}

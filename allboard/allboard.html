@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AllBoard - Pilih Leaderboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #3cc676 0%, #a070d0 100%);
+            min-height: 100vh;
+            color: #fff;
+            /* overflow: hidden; sudah ada untuk mencegah scroll */
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .crossword-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, 35px);
+            grid-template-rows: repeat(auto-fill, 35px);
+            opacity: 0.25;
+            z-index: 0;
+        }
+        .crossword-cell {
+            width: 35px;
+            height: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 10px;
+            opacity: 0;
+            animation: cellBlink 4s infinite;
+        }
+        @keyframes cellBlink {
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            30% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            60% {
+                opacity: 0.6;
+            }
+        }
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: float 6s infinite linear;
+        }
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        .selection-container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .selection-container h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #df91f7, #71cfef);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #2f418f, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(135deg, #764ba2, #667eea);
+        }
+        .btn i {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="crossword-bg" id="crosswordBg"></div>
+    <div class="floating-particles" id="particles"></div>
+    
+    <div class="selection-container">
+        <h1>CHOOSE LEADERBOARD</h1>
+        <div>
+            <a href="/allboard/leaderboard30N/LeaderBoard30N.html" class="btn">
+                <i class="fas fa-user"></i>
+                Normal Mode
+            </a>
+            <a href="/allboard/lvlallboard/lvlalboard.html" class="btn">
+                <i class="fas fa-layer-group"></i>
+                Level Mode
+            </a>
+        </div>
+    </div>
+    <script>
+        // Script baru untuk mencegah zoom melalui keyboard dan mouse
+        document.addEventListener('wheel', (e) => {
+            if (e.ctrlKey) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+
+        document.addEventListener('keydown', (e) => {
+            // Mencegah Ctrl+/- dan Ctrl+0 (zoom)
+            if (e.ctrlKey && (e.key === '+' || e.key === '-' || e.key === '0')) {
+                e.preventDefault();
+            }
+        });
+
+        function generateCrossword() {
+            const bg = document.getElementById('crosswordBg');
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            const cols = Math.ceil(window.innerWidth / 35);
+            const rows = Math.ceil(window.innerHeight / 35);
+            bg.innerHTML = '';
+            for (let i = 0; i < cols * rows; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'crossword-cell';
+                cell.textContent = chars[Math.floor(Math.random() * chars.length)];
+                cell.style.animationDelay = `${Math.random() * 4}s`;
+                bg.appendChild(cell);
+            }
+        }
+
+        function createFloatingParticles() {
+            const particlesContainer = document.getElementById('particles');
+            if (!particlesContainer) return;
+            particlesContainer.innerHTML = '';
+            const particleCount = 50;
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (6 + Math.random() * 4) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        window.addEventListener('resize', () => {
+            generateCrossword();
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            generateCrossword();
+            createFloatingParticles();
+        });
+    </script>
+</body>
+</html>

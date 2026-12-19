@@ -1,0 +1,52 @@
+/* ======================================= */
+/* ===== GAYA UNTUK POP-UP TUTORIAL ===== */
+/* ======================================= */
+
+/* Overlay latar belakang gelap */
+.tutorial-popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    z-index: 1999; /* Di bawah pop-up, di atas game */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Bingkai atau kontainer utama dari pop-up tutorial */
+.tutorial-popup-frame {
+    width: 95%;
+    height: 95%;
+    max-width: 1200px;
+    background-color: #f0f0f0;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    overflow: hidden; /* Penting agar konten dari tutorial tidak keluar */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Iframe yang akan memuat konten tutorial */
+.tutorial-popup-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: none; /* Hapus border default dari iframe */
+}
+
+/* Tombol tutup 'X' untuk pop-up */
+.tutorial-popup-close-btn {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 36px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 2000;
+    text-shadow: 0 1px 5px black;
+}

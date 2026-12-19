@@ -1,0 +1,29 @@
+.emoji {
+  margin: 0 auto; /* Untuk memastikan logo tetap di tengah */
+  display: flex;
+  margin: 10px auto; /* Memberikan sedikit ruang dan memastikan logo tetap di tengah */
+}
+
+.emoji img {
+  width: 170px;
+  height: auto; /* Menjaga rasio aspek gambar */
+  justify-content: center;
+  text-align: center;
+  margin: 10px auto;
+}
+
+.copyright {
+  color: #7ECFCE;
+  font-size: 14px;
+  font-weight: bold;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.3);
+}
+
+.fullscreen-controls-wrapper {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+
+

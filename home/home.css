@@ -1,0 +1,190 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #05413b; /* Latar belakang hijau tua */
+  color: white;
+  overflow: hidden; /* Mencegah scrollbar */
+}
+
+/* === Latar Belakang Animasi Crossword === */
+.crossword-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Posisikan di paling belakang */
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 35px);
+    grid-template-rows: repeat(auto-fill, 35px);
+    opacity: 0.1; /* Dibuat sangat redup */
+}
+
+.crossword-cell {
+    width: 35px;
+    height: 35px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    opacity: 0;
+    animation: cellBlink 5s infinite;
+}
+
+@keyframes cellBlink {
+    0%, 100% { opacity: 0; transform: scale(0.8); }
+    30% { opacity: 1; transform: scale(1); }
+    60% { opacity: 0.6; }
+}
+
+/* === Kontainer Utama === */
+.container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  background-color: rgb(255, 255, 255); /* Header transparan */
+  padding: 5px 20px;
+  border-bottom: 8px solid #4EB9BA;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+}
+
+.binus-logo {
+  width: 130px;
+  height: auto;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.menu-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 150px;
+  flex-wrap: wrap;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* === EFEK KACA (GLASSMORPHISM) PADA TOMBOL & LOGO === */
+.glass-effect {
+  background: rgba(0, 0, 0, 0.2); /* Sedikit lebih transparan */
+  border: 1px solid rgba(255, 255, 255, 0.15); /* Border lebih halus */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); /* Bayangan lebih sederhana */
+  backdrop-filter: blur(8px); /* OPTIMASI 1: Kurangi sedikit radius blur */
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 25px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transisi sedikit diperlambat agar lebih mulus */
+
+  /* OPTIMASI 2 (Paling Penting): Trik Akselerasi GPU */
+  /* Ini 'memberi tahu' browser untuk menyiapkan lapisan terpisah untuk animasi, */
+  /* sehingga jauh lebih ringan dan halus. */
+  transform: translateZ(0);
+  will-change: transform, box-shadow;
+}
+
+.glass-effect:hover {
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3); /* Bayangan hover yang disesuaikan */
+  /* Pertahankan translateZ(0) untuk menjaga performa saat hover */
+  transform: translateY(-5px) translateZ(0);
+}
+/* Efek Kilau / Refleksi seperti kaca */
+.glass-effect::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.2) 100%);
+  transform: skewX(-25deg);
+  transition: left 0.8s ease; /* Transisi kilau diperlambat agar tidak terkesan patah-patah */
+}
+
+.glass-effect:hover::before {
+  left: 125%;
+}
+.buttons button {
+  background: transparent; /* Latar tombol dibuat transparan karena efek diatur di .glass-effect */
+  border: none;
+  font-size: 38px;
+  padding: 25px 70px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  min-width: 500px;
+  text-align: center;
+}
+
+.logo-wrapper {
+  padding: 40px; /* Beri padding agar efek blur terlihat */
+}
+
+.logo-image {
+  width: 400px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.footer {
+  background-color: transparent;
+  padding: 20px;
+  text-align: center;
+  margin-top: auto;
+  border-top: none;
+}
+
+.copyright {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+}
+
+/* Penyesuaian untuk layar kecil */
+@media (max-width: 1200px) {
+  .menu-container {
+    flex-direction: column-reverse;
+    gap: 50px;
+  }
+}
+
+@media (max-width: 768px) {
+  .buttons button {
+    min-width: unset;
+    width: 100%;
+    font-size: 28px;
+    padding: 20px 40px;
+  }
+
+  .logo-wrapper {
+    padding: 20px;
+  }
+  .logo-image {
+    width: 250px;
+  }
+}

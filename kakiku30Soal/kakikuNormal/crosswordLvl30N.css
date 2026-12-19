@@ -1,0 +1,475 @@
+
+/* Settings Popup content untuk setelan */
+.settings-content {
+  background: linear-gradient(135deg, #7fcec7, #05413b);
+  padding: 30px;
+  border-radius: 20px;
+  width: 80%;
+  max-width: 400px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+.settings-content h2 {
+    color: white;
+    margin-bottom: 25px;
+}
+/* Settings Popup content akhir  */
+
+/* Settings Popup Styles buat restart dan music setting */
+.settings-popup-btn {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 12px;
+  border: none;
+  border-radius: 30px;
+  background-color: #ffffff;
+  color: #333;
+  font-size: 16px;
+  font-weight: bold;
+  font-family: 'Arial', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+.settings-popup-btn:hover {
+  background-color: #fff9ea;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Settings Popup Styles */
+.settings-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+/*  akhir Settings Popup Styles */
+
+
+/* Confirm Dialog Styles */
+.confirm-dialog {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+}
+
+.confirm-content {
+  background-color: white;
+  padding: 25px;
+  border-radius: 15px;
+  width: 80%;
+  max-width: 350px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.confirm-content p {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.confirm-buttons {
+  display: flex;
+  justify-content: space-around;
+}
+
+.confirm-btn {
+  padding: 10px 30px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#yes-btn {
+  background-color: #ff5722;
+  color: white;
+}
+
+#no-btn {
+  background-color: #7ecfce;
+  color: #333;
+}
+
+.confirm-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+
+.direction-toggle {
+  background-color: #7fcec7;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.direction-toggle.active {
+  background-color: rgba(0, 0, 0, 0.325);
+}
+
+.direction-toggle i {
+  margin-right: 5px;
+}
+
+.clue-item:hover {
+  background-color: #f0f0f0;
+}
+
+.clue-item.active {
+  background-color: #e6f3ff;
+  font-weight: bold;
+}
+
+.clues-panel {
+  background-color: white;
+  border-radius: 8px;
+  padding: 12px;
+  flex: 1;
+  overflow-y: auto;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  margin-bottom: 5px;
+  min-height: 0;
+}
+.clues-panel.hidden {
+  display: none;
+}
+
+.clue-item {
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: #444;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+
+
+
+
+
+/* ===== CSS BARU UNTUK TEKS ALTERNATIF DI HEADER ===== */
+
+/* Wadah utama untuk kedua teks, mengatur posisi di kanan header */
+.header-alternating-text {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Kelas bersama untuk gaya animasi dan font */
+
+
+.btn {
+  padding: 10px 25px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+
+.btn-danger {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.btn-danger:hover {
+  background-color: #c0392b;
+}
+
+.btn-secondary {
+  background-color: #95a5a6;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background-color: #7f8c8d;
+}
+
+/* Level Complete Popup Styles - Updated to combine both designs */
+.level-complete-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.level-complete-overlay.active {
+  display: flex;
+}
+
+.level-complete-popup {
+  background: white;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 450px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  animation: slideInUp 0.6s ease-out;
+  overflow: hidden;
+}
+
+.level-complete-header {
+  background: linear-gradient(135deg, #7fcec7, #05413b);
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+
+.level-complete-header h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.level-complete-body {
+  padding: 30px;
+  background-color: white;
+}
+
+.completion-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  border-left: 4px solid #7fcec7;
+}
+
+.stat-item i {
+  font-size: 24px;
+  color: #7fcec7;
+  width: 30px;
+  text-align: center;
+}
+
+.stat-label {
+  font-weight: bold;
+  color: #333;
+  flex: 1;
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: bold;
+  color: #05413b;
+}
+
+.level-complete-footer {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: #f8f9fa;
+}
+
+.popup-btn {
+  padding: 15px 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+
+.retry-btn {
+  background-color: #ffcc00;
+  color: #333;
+}
+
+.retry-btn:hover {
+  background-color: #ffb700;
+  transform: translateY(-2px);
+}
+
+.leaderboard-btn {
+  background-color: #28a745;
+  color: white;
+}
+
+.leaderboard-btn:hover {
+  background-color: #218838;
+  transform: translateY(-2px);
+}
+
+.menu-btn {
+  background-color: #6c757d;
+  color: white;
+}
+
+.menu-btn:hover {
+  background-color: #5a6268;
+  transform: translateY(-2px);
+}
+
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes cheatFadeIn {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes cheatShake {
+  0%, 100% { transform: translate(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translate(-10px, 0); }
+  20%, 40%, 60%, 80% { transform: translate(10px, 0); }
+}
+
+@keyframes hackerEffect {
+  0%, 100% { transform: translate(0); box-shadow: 0 0 10px #00ff00; }
+  25% { transform: translate(-5px, -5px); box-shadow: 0 0 20px #00ff00; }
+  50% { transform: translate(5px, 5px); box-shadow: 0 0 30px #00ff00; }
+  75% { transform: translate(-5px, 5px); box-shadow: 0 0 20px #00ff00; }
+}
+
+@keyframes floatToGrid {
+  0% {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+@keyframes hackerFloat {
+  0% {
+    transform: translateY(-50px) rotate(-5deg);
+    opacity: 0;
+  }
+  20% {
+    transform: translateY(-30px) rotate(5deg);
+    opacity: 1;
+  }
+  40% {
+    transform: translateY(-20px) rotate(-3deg);
+    opacity: 1;
+  }
+  60% {
+    transform: translateY(-10px) rotate(3deg);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(0) rotate(-2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) rotate(0);
+    opacity: 0;
+  }
+}
+
+
+/* ===== GAYA BARU UNTUK POP-UP PESAN PERINGATAN ===== */
+/* ===== GAYA BARU UNTUK POP-UP PESAN (FINAL) ===== */
+
+
+/* Keyframes untuk animasi muncul (fade-in & scale-up) */
+@keyframes fadeInMessage {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translate(-50%, -60%); }
+  10% { opacity: 1; transform: translate(-50%, -50%); }
+  80% { opacity: 1; transform: translate(-50%, -50%); }
+  100% { opacity: 0; transform: translate(-50%, -40%); }
+}
+
+
+
+
+@keyframes pulse {
+  0% { transform: scale(0.8); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+
+@keyframes rainbow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+
+
+
