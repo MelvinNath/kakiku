@@ -1,4 +1,4 @@
-##**KAKIKU**
+## **KAKIKU**
 
 A simple web-based crossword game that can be customized where the user can create their own questions and answers and upload it into the game. A sandbox crossword game. Made for institution marketing and open school events.
 
@@ -16,7 +16,7 @@ As it suggests, it was originally made for institution marketing and open school
 2. School option <br>
    This option is to save the student's contact information when institutions are running an event at a certain school program.
 
-**##Features**
+## **Features**
 **1. Customizable crossword** <br>
 Users can create custom crossword questions and answers, the system will auto-generate the crossword layout for certain game modes.
 
@@ -26,7 +26,7 @@ Users can enter their preferred songs than using the in-game songs.
 **3. Leaderboard systems** <br>
 The leaderboard system works locally, where the data resets every 24 hours.
 
-**##How to Access Customization option**
+## **How to Access Customization option**
 To access the customization option,
 
 1. Enter the game,
@@ -34,7 +34,7 @@ To access the customization option,
 3. When prompted to choose profile picture, choose the bottom corner right (cat image),
 4. User will enter the customization page.
 
-**## What it lacks (In my opinion)**
+## **What it lacks (In my opinion)**
 1. Code readability
 2. Code maintainability
 3. Code structures
